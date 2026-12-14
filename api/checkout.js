@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   async function stripe(path, options = {}) {
     const result = await fetch(`https://api.stripe.com/v1/checkout/sessions${path}`, {
       ...options,
-      headers: { Authorization: `Bearer ${key}`, ...options.headers },
+      headers: { Authorization: `Bearer ${key}`, 'Stripe-Version': '2026-09-30.endive', ...options.headers },
       signal: AbortSignal.timeout(10000),
     });
     if (!result.ok) throw new Error('Stripe request failed');
@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     if (action === 'create' && typeof attempt === 'string' && /^[0-9a-f-]{36}$/.test(attempt)) {
       const body = new URLSearchParams({
         mode: 'payment',
-        'payment_method_types[0]': 'card',
+        'allowed_payment_method_types[0]': 'card',
         'line_items[0][quantity]': '1',
         'line_items[0][price_data][currency]': EXPORT_CURRENCY,
         'line_items[0][price_data][unit_amount]': String(EXPORT_PRICE_CENTS),
