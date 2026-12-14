@@ -25,6 +25,18 @@ npm run build
 
 The generated `dist/` directory can be deployed to Vercel as a static Vite project.
 
+## Stripe export checkout
+
+Configure these variables on the Vercel deployment, then redeploy:
+
+| Variable | Sandbox deployment |
+| --- | --- |
+| `VITE_CHECKOUT_MODE` | `test` |
+| `CHECKOUT_ORIGIN` | Exact deployment origin, without a trailing slash. If unset in test mode, use the Vercel branch URL. |
+| `STRIPE_SECRET_KEY` | Server-only key from the CSV Import Preflight sandbox |
+
+Leave `VITE_CHECKOUT_MODE` unset for free downloads. Paid mode charges US$5 per CSV through Stripe-hosted Checkout. The same browser can restore access by selecting the same file. To test, use Stripe's test card with a fictional CSV and confirm that all four downloads become available after payment. Production uses `live`, the matching live key, and an explicit `CHECKOUT_ORIGIN`. Client-side processing keeps CSV content off the server. The download restriction is enforced in the interface and can be bypassed by someone who modifies the client code.
+
 ## MVP features
 
 - Browser-only CSV parsing; files are not uploaded to a server.

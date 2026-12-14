@@ -3,6 +3,7 @@ import './app.css';
 import { processRows } from './cleaner/engine.js';
 import { createExportBundle, downloadCsv } from './cleaner/export.js';
 import { MAX_RECOMMENDED_ROWS, parseCsvFile } from './cleaner/parse.js';
+import { setupCheckout } from './checkout.js';
 
 const state = {
   file: null,
@@ -15,6 +16,7 @@ const state = {
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
+const checkout = setupCheckout(() => state.bundle ? state.file : null);
 const contactSelectors = Object.fromEntries(['name', 'company', 'country', 'address'].map((kind) => [kind, $(`#contact-${kind}`)]));
 
 const elements = {
@@ -84,6 +86,7 @@ function showStage(step) {
 
   elements.planStatus.textContent = step === 1 ? 'Awaiting file' : step === 2 ? 'Mapping fields' : 'Ready to export';
   elements.startOver.classList.toggle('hidden', step === 1);
+  checkout.refresh();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -465,15 +468,16 @@ $('#apply-contact-edits').addEventListener('click', () => {
   $('#contact-preview th:last-child').textContent = 'Updated';
   $('#contact-preview-count').textContent = $('#contact-preview-count').textContent
     .replace('proposed ', '').replace(' Applying includes all edits.', '');
-  $('#contact-review-status').textContent = 'Edits applied. Your downloads are ready below.';
+  $('#contact-review-status').textContent = 'Edits applied. Review your export options below.';
   $('#export-section').classList.remove('hidden');
+  checkout.refresh();
   $('#edit-rules').focus({ preventScroll: true });
 });
 
 $$('.metric').forEach((metric) => metric.addEventListener('click', () => renderResultsTable(metric.dataset.filter)));
 $$('[data-download]').forEach((button) => button.addEventListener('click', () => {
   const filename = button.dataset.download;
-  if (state.bundle?.[filename]) downloadCsv(filename, state.bundle[filename]);
+  if (checkout.canDownload() && state.bundle?.[filename]) downloadCsv(filename, state.bundle[filename]);
 }));
 
 showStage(1);

@@ -60,10 +60,12 @@
         </div>
 
         <section class="stage active" id="stage-load" aria-labelledby="load-title">
+          <p id="checkout-return" class="checkout-panel hidden" role="status"></p>
           <div class="workspace-heading">
             <div><span class="mono-label">Step 1 · Load</span><h1 id="load-title">Free CSV Validator</h1></div>
             <p>Choose one CSV from your device. It is parsed inside this browser tab and is never sent to our server.</p>
           </div>
+          <p class="hidden" id="checkout-pricing"></p>
 
           <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose a CSV file">
             <input id="file-input" type="file" accept=".csv,text/csv" hidden />
@@ -188,7 +190,7 @@
             </div>
             <div class="data-table-wrap"><table id="contact-preview"></table></div>
             <div class="contact-review-actions">
-              <button class="primary-button" id="apply-contact-edits" type="button">Apply and unlock downloads</button>
+              <button class="primary-button" id="apply-contact-edits" type="button">Apply edits</button>
               <p id="contact-review-status" role="status"></p>
             </div>
           </section>
@@ -204,6 +206,11 @@
 
           <section class="export-section" id="export-section">
             <div class="export-heading"><span class="mono-label">Export package</span><h2>Four files. No mystery.</h2><p>Each download has one job, so you can import clean records and review everything else separately.</p></div>
+            <div class="checkout-panel hidden" id="checkout-panel">
+              <p>Preview your results for free. One payment unlocks all four downloads for this CSV in this browser.</p>
+              <button class="primary-button" id="buy-exports" type="button">Unlock downloads</button>
+              <p id="checkout-status" role="status"></p>
+            </div>
             <div class="export-grid">
               <button data-download="clean.csv" type="button"><span class="export-icon clean-icon">✓</span><div><strong>clean.csv</strong><small>Normalized, valid, unique rows</small></div><b id="download-clean-count">0 rows</b></button>
               <button data-download="rejected.csv" type="button"><span class="export-icon reject-icon">!</span><div><strong>rejected.csv</strong><small>Invalid or missing required values</small></div><b id="download-rejected-count">0 rows</b></button>
