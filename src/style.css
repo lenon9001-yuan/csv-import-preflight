@@ -197,6 +197,11 @@ footer p { font-family: 'Fragment Mono', monospace; }
 .info-content h2 { font-size: 25px; margin: 36px 0 12px; letter-spacing: -.025em; }
 .info-content p { color: #44536e; line-height: 1.85; font-size: 16px; }
 .info-content a:not(.button) { color: var(--blue); overflow-wrap: anywhere; }
+.guide-evidence { margin: 24px 0 28px; }
+.guide-evidence img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.guide-evidence figcaption { color: #44536e; font-size: 14px; line-height: 1.6; margin-top: 8px; }
+.info-content pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); background: white; border-radius: 8px; }
+.guide-related li { margin-bottom: 8px; }
 .page-date { font-size: 13px !important; }
 .contact-panel { display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid var(--line); background: white; border-radius: 10px; margin: 36px 0; }
 .contact-email { font-size: clamp(17px, 3vw, 25px); }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prepare a HubSpot contact CSV. Check headers, contact fields, duplicates, and import mode, then review the results on a fictional contact list." />
+  <link rel="canonical" href="https://csv-import-preflight.vercel.app/guides/crm-import-checklist/" />
+  <title>How to prepare a contact CSV for HubSpot import | CSV Import Preflight</title>
+  <script type="module" src="/src/info.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Primary navigation"><a href="/guides/validate-csv/">CSV validation guide</a><a href="/about/">About</a></nav>
+    <a class="header-cta" href="/app/">Open the CSV validator →</a>
+  </header>
+  <main id="main" class="info-page">
+    <a class="back-link" href="/guides/validate-csv/">← CSV validation guide</a>
+    <article>
+      <header class="info-heading">
+        <h1>How to prepare a contact CSV for HubSpot import</h1>
+        <p>By <a href="/about/">Lenon</a>, maker of CSV Import Preflight</p>
+      </header>
+      <div class="info-content">
+        <p>Start with one row per contact. Before importing a list from a trade show, partner, or legacy spreadsheet, check which rows are usable and which need follow-up. Keep a copy of the source file to compare with the import summary.</p>
+        <section>
+          <h2>Set up your contact columns</h2>
+          <p>Use a header for each field you plan to map, such as First Name, Last Name, Email, and Phone. Decide which fields your team requires. If you are updating known contacts, confirm whether your HubSpot import should match on Email or Record ID. Keep an event or source column if your team plans to map that information in HubSpot. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import file requirements</a>.</p>
+          <p>If the source is Excel, export the relevant sheet as a CSV for this check. CSV Import Preflight accepts one CSV at a time, up to 20 MB and 200 columns. UTF-8 and 50,000 data rows or fewer are recommended.</p>
+        </section>
+        <section>
+          <h2>Review the list before uploading</h2>
+          <p>Map email, phone, and date columns. Choose the fields that must be present, then preview the list. With the tool’s built-in fictional list and default rules, 4 of 8 rows are ready, 3 need correction, and 1 repeats an earlier contact. Check the rejected and duplicate rows before deciding which file to use.</p>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-sample-counts.jpg"><img src="/screenshots/guide-sample-counts.jpg" width="981" height="110" alt="Results for eight fictional contacts with four ready, three rejected, and one duplicate" loading="lazy" /></a>
+          <figcaption>This is a pre-import preview in CSV Import Preflight using fictional data.</figcaption>
+        </figure>
+        </section>
+        <section>
+          <h2>Map and verify the import in HubSpot</h2>
+          <p>Download <code>clean.csv</code> and try a small batch first. Select the import mode that matches your task, check the mapped properties, then compare the new and updated counts with your expectations. Review HubSpot’s error details for any rows it skips. CRM-specific properties, existing records, and import permissions are checked in HubSpot. <a href="https://knowledge.hubspot.com/import-and-export/import-records-for-a-single-object">HubSpot’s single-object import steps</a> and <a href="https://knowledge.hubspot.com/import-and-export/troubleshoot-import-errors">import error reference</a>.</p>
+        </section>
+        <nav class="guide-related" aria-label="Related guides">
+          <h2>Related guides</h2>
+          <ul><li><a href="/guides/validate-csv/">How to validate a CSV before a CRM import</a></li><li><a href="/guides/remove-duplicates-from-csv/">How to remove duplicates from a CSV</a></li><li><a href="/guides/hubspot-phone-number-format/">How to format phone numbers in a CSV for HubSpot</a></li></ul>
+        </nav>
+        <section id="try-the-tool">
+          <h2>Preview your contact list</h2>
+          <p>Preview the results for free in your browser. Export all four files for US$5 per source CSV.</p>
+          <a class="button button-primary" href="/app/">Check your contact CSV before importing</a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a></nav>
+    <span>© <span id="year">2026</span> Lenon</span>
+  </footer>
+</body>
+</html>

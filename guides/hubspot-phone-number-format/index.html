@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Normalize a phone column before a HubSpot import. See the country setting, international-format examples, and how invalid numbers are flagged." />
+  <link rel="canonical" href="https://csv-import-preflight.vercel.app/guides/hubspot-phone-number-format/" />
+  <title>How to format phone numbers in a CSV for HubSpot | CSV Import Preflight</title>
+  <script type="module" src="/src/info.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Primary navigation"><a href="/guides/validate-csv/">CSV validation guide</a><a href="/about/">About</a></nav>
+    <a class="header-cta" href="/app/">Open the CSV validator →</a>
+  </header>
+  <main id="main" class="info-page">
+    <a class="back-link" href="/guides/validate-csv/">← CSV validation guide</a>
+    <article>
+      <header class="info-heading">
+        <h1>How to format phone numbers in a CSV for HubSpot</h1>
+        <p>By <a href="/about/">Lenon</a>, maker of CSV Import Preflight</p>
+      </header>
+      <div class="info-content">
+        <p>Use a consistent international format for the phone column in your contact CSV. Know the country for numbers without a prefix. If the list contains local numbers from several countries, confirm their country codes before applying a single default to the entire file.</p>
+        <section>
+          <h2>Map the phone field and choose its default country</h2>
+          <p>Choose the phone column under <strong>Field map</strong>. Select the appropriate <strong>Default phone country</strong> for local numbers. Choose <strong>International + numbers only</strong> if each populated entry already includes its country code. If every row needs a phone value, also select Phone under <strong>Required fields</strong>.</p>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-phone-country.jpg"><img src="/screenshots/guide-phone-country.jpg" width="979" height="201" alt="Default phone country set to Malaysia plus 60 in the CSV tool" loading="lazy" /></a>
+          <figcaption>The fictional example uses Malaysia as the default for local numbers.</figcaption>
+        </figure>
+        </section>
+        <section>
+          <h2>Compare three example rows</h2>
+          <p>With Malaysia selected, <code>012-555 7766</code> becomes <code>+60125557766</code>, and <code>+60 12-555 7788</code> becomes <code>+60125557788</code>. The third value, <code>12345</code>, is flagged as invalid. The check validates numbering format. Whether a number can receive a call requires a separate check.</p>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-phone-input.jpg"><img src="/screenshots/guide-phone-input.jpg" width="979" height="243" alt="CSV source preview showing two Malaysian phone examples and 12345" loading="lazy" /></a>
+          <figcaption>The example starts with three different input formats.</figcaption>
+        </figure>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-phone-results.jpg"><img src="/screenshots/guide-phone-results.jpg" width="981" height="242" alt="Result table showing two normalized international phone numbers and one rejected value" loading="lazy" /></a>
+          <figcaption>The preview shows two ready rows and the reason the third was rejected.</figcaption>
+        </figure>
+          <p>Correct or confirm rejected values before importing. When opening a CSV in a spreadsheet editor, treat the phone column as text to preserve leading zeros and the leading plus. The tool exports the base international number, so keep any extensions from the source and append them before import where needed. HubSpot accepts extensions in the form <code>+11234567890 ext123</code>. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import file formatting reference</a>.</p>
+        </section>
+        <nav class="guide-related" aria-label="Related guides">
+          <h2>Related guides</h2>
+          <ul><li><a href="/guides/validate-csv/">How to validate a CSV before a CRM import</a></li><li><a href="/guides/crm-import-checklist/">How to prepare a contact CSV for HubSpot import</a></li></ul>
+        </nav>
+        <section id="try-the-tool">
+          <h2>Preview the phone column</h2>
+          <p>Preview the results for free in your browser. Export all four files for US$5 per source CSV.</p>
+          <a class="button button-primary" href="/app/">Check phone numbers in your CSV</a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a></nav>
+    <span>© <span id="year">2026</span> Lenon</span>
+  </footer>
+</body>
+</html>

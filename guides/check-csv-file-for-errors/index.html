@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Diagnose duplicate headers and uneven CSV rows with actual error messages, small examples, and a browser-based CSV checker." />
+  <link rel="canonical" href="https://csv-import-preflight.vercel.app/guides/check-csv-file-for-errors/" />
+  <title>How to check a CSV file for errors | CSV Import Preflight</title>
+  <script type="module" src="/src/info.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Primary navigation"><a href="/guides/validate-csv/">CSV validation guide</a><a href="/about/">About</a></nav>
+    <a class="header-cta" href="/app/">Open the CSV validator →</a>
+  </header>
+  <main id="main" class="info-page">
+    <a class="back-link" href="/guides/validate-csv/">← CSV validation guide</a>
+    <article>
+      <header class="info-heading">
+        <h1>How to check a CSV file for errors</h1>
+        <p>By <a href="/about/">Lenon</a>, maker of CSV Import Preflight</p>
+      </header>
+      <div class="info-content">
+        <p>Start with the file structure. A duplicate column name or an extra comma can prevent the tool from opening a CSV. Once the file loads, you can check row values such as emails, phone numbers, dates, and required fields.</p>
+        <section>
+          <h2>Give each column a unique header</h2>
+          <p>The checker uses the first row as the header and trims surrounding spaces from column names. In this sample, the last two columns both have the name <code>Email</code>. Rename the third column to <code>Alternate Email</code> if it serves a different purpose.</p>
+          <pre><code>First Name,Email,Email
+Alex,alex@example.com,other@example.com</code></pre>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-duplicate-header.jpg"><img src="/screenshots/guide-duplicate-header.jpg" width="981" height="47" alt="CSV error message: Duplicate header names were found. Rename them before continuing." loading="lazy" /></a>
+          <figcaption>The tool stops at the duplicate header and shows what to correct.</figcaption>
+        </figure>
+        </section>
+        <section>
+          <h2>Check how many values each row has</h2>
+          <p>This file has three headers and four values on the second line. Delete the stray field or add a header if it belongs in the data. If a single field includes a comma, wrap that field in double quotes.</p>
+          <pre><code>First Name,Email,Phone
+Alex,alex@example.com,0195550101,extra</code></pre>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-extra-field.jpg"><img src="/screenshots/guide-extra-field.jpg" width="981" height="47" alt="CSV error on row 2 showing that three fields were expected and four were parsed" loading="lazy" /></a>
+          <figcaption>Row 2 points to the first data line below the header.</figcaption>
+        </figure>
+        </section>
+        <section>
+          <h2>Run the checks again after editing</h2>
+          <p>Save as UTF-8 CSV and reopen the file. The validator accepts a header row plus at least one data row, with a maximum of 20 MB and 200 columns. Once the source preview appears, choose the field rules and run the results preview. Structural errors are handled before the row-level checks.</p>
+        </section>
+        <nav class="guide-related" aria-label="Related guides">
+          <h2>Related guides</h2>
+          <ul><li><a href="/guides/validate-csv/">How to validate a CSV before a CRM import</a></li><li><a href="/guides/crm-import-checklist/">How to prepare a contact CSV for HubSpot import</a></li></ul>
+        </nav>
+        <section id="try-the-tool">
+          <h2>Validate your file</h2>
+          <p>Preview the results for free in your browser. Export all four files for US$5 per source CSV.</p>
+          <a class="button button-primary" href="/app/">Check your CSV for errors</a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a></nav>
+    <span>© <span id="year">2026</span> Lenon</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Find duplicate emails or phone numbers in a CSV. See how exact matching works and trace a duplicate to its source row before a CRM import." />
+  <link rel="canonical" href="https://csv-import-preflight.vercel.app/guides/remove-duplicates-from-csv/" />
+  <title>How to remove duplicates from a CSV | CSV Import Preflight</title>
+  <script type="module" src="/src/info.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Primary navigation"><a href="/guides/validate-csv/">CSV validation guide</a><a href="/about/">About</a></nav>
+    <a class="header-cta" href="/app/">Open the CSV validator →</a>
+  </header>
+  <main id="main" class="info-page">
+    <a class="back-link" href="/guides/validate-csv/">← CSV validation guide</a>
+    <article>
+      <header class="info-heading">
+        <h1>How to remove duplicates from a CSV</h1>
+        <p>By <a href="/about/">Lenon</a>, maker of CSV Import Preflight</p>
+      </header>
+      <div class="info-content">
+        <p>To remove duplicate contacts from a CSV, choose the field that identifies a person in that list. Run an exact match before importing and review the rows it groups together. This is useful when a contact list combines several spreadsheets or someone appears twice in an event export.</p>
+        <section>
+          <h2>Choose the match field</h2>
+          <p>Open one .csv file with a header row. Map the email and phone columns you want to check, then select the fields under <strong>Duplicate match</strong>. The tool trims surrounding spaces, lowercases mapped emails, and standardizes valid mapped phone numbers.</p>
+          <p>If you select both email and phone, an exact match on <em>either</em> selected field is enough. For lists with shared switchboards or family phone numbers, start with email and review shared inboxes separately. Empty match fields are skipped.</p>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-matching-rules.jpg"><img src="/screenshots/guide-matching-rules.jpg" width="979" height="201" alt="CSV Import Preflight with Email and Phone checked under Duplicate match" loading="lazy" /></a>
+          <figcaption>The fictional sample uses both match fields. Choose the fields that fit your list.</figcaption>
+        </figure>
+        </section>
+        <section>
+          <h2>Trace a match to its original row</h2>
+          <p>In the built-in fictional sample, row 2 contains <code>Maya@North.co</code>. Row 4 repeats the address in lowercase with surrounding spaces. After cleanup, both values read <code>maya@north.co</code>. The first passing row stays in the clean file and the later matching row goes to the duplicate list. Rows that fail a required-field or format check go to the rejected list first.</p>
+        <figure class="guide-evidence">
+          <a href="/screenshots/guide-duplicate-row.jpg"><img src="/screenshots/guide-duplicate-row.jpg" width="981" height="154" alt="Duplicate results showing source row 4 and its exact email match to source row 2" loading="lazy" /></a>
+          <figcaption>The Duplicates filter shows the matching field and earlier source row.</figcaption>
+        </figure>
+          <p>After export, <code>duplicates.csv</code> includes <code>_source_row</code>, <code>_duplicate_of_row</code>, and <code>_duplicate_key</code>. Compare the rows if you need details from both. The check covers the file you open. For matches against records already in your CRM, review the destination’s import rules.</p>
+        </section>
+        <nav class="guide-related" aria-label="Related guides">
+          <h2>Related guides</h2>
+          <ul><li><a href="/guides/validate-csv/">How to validate a CSV before a CRM import</a></li><li><a href="/guides/crm-import-checklist/">How to prepare a contact CSV for HubSpot import</a></li></ul>
+        </nav>
+        <section id="try-the-tool">
+          <h2>Try it with your contact list</h2>
+          <p>Preview the results for free in your browser. Export all four files for US$5 per source CSV.</p>
+          <a class="button button-primary" href="/app/">Find duplicates in your CSV</a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a></nav>
+    <span>© <span id="year">2026</span> Lenon</span>
+  </footer>
+</body>
+</html>
