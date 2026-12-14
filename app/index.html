@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Free CSV validator for files up to 20 MB. Check headers, required fields, emails, phone numbers, and dates in your browser before a CRM import." />
+    <meta name="description" content="Validate CSV files up to 20 MB in your browser. Preview header errors, missing fields, invalid emails, and duplicates for free. Export all four files for US$5." />
     <meta name="theme-color" content="#eef3f9" />
     <link rel="canonical" href="https://csv-import-preflight.vercel.app/app/" />
-    <title>Free CSV Validator and Checker | CSV Import Preflight</title>
+    <title>CSV Validator and Checker | CSV Import Preflight</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet" />
@@ -62,7 +62,7 @@
         <section class="stage active" id="stage-load" aria-labelledby="load-title">
           <p id="checkout-return" class="checkout-panel hidden" role="status"></p>
           <div class="workspace-heading">
-            <div><span class="mono-label">Step 1 · Load</span><h1 id="load-title">Free CSV Validator</h1></div>
+            <div><span class="mono-label">Step 1 · Load</span><h1 id="load-title">CSV Validator</h1></div>
             <p>Choose one CSV from your device. It is parsed inside this browser tab and is never sent to our server.</p>
           </div>
           <p class="hidden" id="checkout-pricing"></p>
@@ -83,6 +83,7 @@
 
           <section class="validator-details" aria-labelledby="validation-checks-title">
             <h2 id="validation-checks-title">What the CSV checker looks for</h2>
+            <p><a href="/guides/validate-csv/">How to validate a CSV before a CRM import</a></p>
             <ul>
               <li><strong>CSV structure.</strong> Detect empty or duplicate column headers and rows with too many or too few fields.</li>
               <li><strong>Contact data.</strong> Choose required fields and map an email, phone, or date column. The checker flags missing values and invalid formats, and can standardize valid phone numbers and numeric dates.</li>

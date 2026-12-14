@@ -11,6 +11,7 @@ export default defineConfig({
         terms: resolve(import.meta.dirname, 'terms/index.html'),
         privacy: resolve(import.meta.dirname, 'privacy-policy/index.html'),
         contact: resolve(import.meta.dirname, 'contact/index.html'),
+        validateCsv: resolve(import.meta.dirname, 'guides/validate-csv/index.html'),
       },
     },
   },

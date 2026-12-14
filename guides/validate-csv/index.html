@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn how to validate a CSV before a CRM import. Check headers, contact fields, and duplicates, then walk through eight sample rows and four export files." />
+  <link rel="canonical" href="https://csv-import-preflight.vercel.app/guides/validate-csv/" />
+  <title>How to Validate a CSV Before a CRM Import | CSV Import Preflight</title>
+  <script type="module" src="/src/info.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Primary navigation"><a href="/#features">Features</a><a href="/about/">About</a></nav>
+    <a class="header-cta" href="/app/">Open the CSV validator →</a>
+  </header>
+  <main id="main" class="info-page">
+    <a class="back-link" href="/">← Back to home</a>
+    <article>
+      <header class="info-heading">
+        <h1>How to validate a CSV before a CRM import</h1>
+        <p>By <a href="/about/">Lenon</a>, maker of CSV Import Preflight</p>
+      </header>
+      <div class="info-content">
+        <p>Check the headers and row lengths first. Then map the fields your CRM needs, review missing or invalid values, and flag duplicate contacts. Run these checks on the <a href="/app/">CSV validator</a> with a fictional sample or your own file.</p>
+        <section>
+          <h2>1. Check the file structure</h2>
+          <p>Use a CSV with one header row and at least one data row. Give every column a unique header and check that each row has the same number of fields as the header. If a value contains a comma, such as a street address, enclose the value in double quotes.</p>
+          <p>The validator accepts one CSV at a time, up to 20 MB and 200 columns. Use UTF-8 for names and addresses with accented characters. We recommend 50,000 rows or fewer per file.</p>
+        </section>
+        <section>
+          <h2>2. Map contact fields and review formats</h2>
+          <p>Select the columns that must have values for your import. Map the email, phone, and date columns you want checked. Set the default country for phone numbers without a country code. For dates such as <code>03/04/2026</code>, select the date order used in the source file.</p>
+          <p>The validator checks email syntax, standardizes valid phone numbers to international format, and converts supported dates to <code>YYYY-MM-DD</code>. Mailbox verification requires a separate service.</p>
+        </section>
+        <section>
+          <h2>3. Find duplicate contacts</h2>
+          <p>Choose an email column, a phone column, or both for exact matching. With both selected, a match in either column can flag a later row as a duplicate. Review shared phone numbers and shared inboxes before deciding whether two rows represent the same contact.</p>
+          <p>For updates to records already in your CRM, check which identifier your destination uses. HubSpot, for example, documents when a contact import can use Email or Record ID. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot import file requirements</a>.</p>
+        </section>
+        <section id="sample">
+          <h2>What happens to the eight sample contacts?</h2>
+          <p>In the app, select <strong>Load fictional sample</strong>, keep the default rules, and select <strong>Preview results</strong>. Source row 1 is the header.</p>
+          <p><strong>Ready, 4 rows.</strong> Rows 2, 3, 5, and 8 pass the checks. Row 2’s email is lowercased and its phone is standardized. Row 3’s date becomes <code>2026-08-21</code>.</p>
+          <p><strong>Rejected, 3 rows.</strong> Row 6 is missing a required first name. Row 7 has an invalid email and a February 31 date. Row 9 has an invalid phone number.</p>
+          <p><strong>Duplicate, 1 row.</strong> Row 4 matches row 2 after its email is trimmed and lowercased. The duplicate export points back to row 2.</p>
+        </section>
+        <section id="exports">
+          <h2>Which CSV should you import?</h2>
+          <p><strong><code>clean.csv</code></strong> contains the rows that passed your checks. Review and map its headers before importing. <strong><code>rejected.csv</code></strong> keeps original values and lists issues to correct. <strong><code>duplicates.csv</code></strong> identifies the earlier row that matched. <strong><code>full-report.csv</code></strong> records the status, issues, and changes for every source row.</p>
+          <p>Preview results for free. One US$5 payment per source CSV unlocks all four exports. The CSV contents stay in your browser.</p>
+          <a class="button button-primary" href="/app/">Preview CSV validation results</a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a></nav>
+    <span>© <span id="year">2026</span> Lenon</span>
+  </footer>
+</body>
+</html>

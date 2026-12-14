@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://csv-import-preflight.vercel.app/</loc></url>
   <url><loc>https://csv-import-preflight.vercel.app/app/</loc></url>
+  <url><loc>https://csv-import-preflight.vercel.app/guides/validate-csv/</loc></url>
   <url><loc>https://csv-import-preflight.vercel.app/about/</loc></url>
   <url><loc>https://csv-import-preflight.vercel.app/contact/</loc></url>
   <url><loc>https://csv-import-preflight.vercel.app/privacy-policy/</loc></url>
