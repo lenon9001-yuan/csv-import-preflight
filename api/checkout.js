@@ -68,7 +68,7 @@ export default async function handler(req, res) {
       const session = await stripe('', {
         method: 'POST',
         body,
-        headers: { 'Idempotency-Key': `${EXPORT_ORDER}-${fileId}-${attempt}` },
+        headers: { 'Idempotency-Key': `${EXPORT_ORDER}-endive-${fileId}-${attempt}` },
       });
       return reply(res, 200, { sessionId: session.id, url: session.url });
     }
