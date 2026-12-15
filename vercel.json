@@ -14,7 +14,19 @@
       "permanent": true
     },
     {
+      "source": "/:page(about|contact|privacy-policy|terms)/",
+      "has": [{ "type": "host", "value": "csv-import-preflight.vercel.app" }],
+      "destination": "https://www.csvpreflight.fyi/:page/",
+      "permanent": true
+    },
+    {
       "source": "/guides/:slug",
+      "has": [{ "type": "host", "value": "csv-import-preflight.vercel.app" }],
+      "destination": "https://www.csvpreflight.fyi/guides/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug/",
       "has": [{ "type": "host", "value": "csv-import-preflight.vercel.app" }],
       "destination": "https://www.csvpreflight.fyi/guides/:slug/",
       "permanent": true
