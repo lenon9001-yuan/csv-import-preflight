@@ -2,9 +2,9 @@
 
 Marketing site for a local-first CSV cleaner and CRM import preflight tool.
 
-**Live site:** [csv-import-preflight.vercel.app](https://csv-import-preflight.vercel.app)
+**Live site:** [www.csvpreflight.fyi](https://www.csvpreflight.fyi/)
 
-**Cleaner APP:** [csv-import-preflight.vercel.app/app/](https://csv-import-preflight.vercel.app/app/)
+**Cleaner app:** [www.csvpreflight.fyi/app/](https://www.csvpreflight.fyi/app/)
 
 **Development SOP:** [docs/APP-DEVELOPMENT-SOP.zh-CN.md](docs/APP-DEVELOPMENT-SOP.zh-CN.md)
 
@@ -33,6 +33,7 @@ Configure these variables on the Vercel deployment, then redeploy:
 | --- | --- |
 | `VITE_CHECKOUT_MODE` | `test` |
 | `CHECKOUT_ORIGIN` | Exact deployment origin, without a trailing slash. If unset in test mode, use the Vercel branch URL. |
+| `CHECKOUT_ADDITIONAL_ORIGIN` | Optional second exact origin for live checkout during a domain move. |
 | `STRIPE_SECRET_KEY` | Server-only key from the CSV Import Preflight sandbox |
 
 Leave `VITE_CHECKOUT_MODE` unset for free downloads. Paid mode charges US$5 per CSV through Stripe-hosted Checkout. The same browser can restore access by selecting the same file. To test, use Stripe's test card with a fictional CSV and confirm that all four downloads become available after payment. Production uses `live`, the matching live key, and an explicit `CHECKOUT_ORIGIN`. Client-side processing keeps CSV content off the server. The download restriction is enforced in the interface and can be bypassed by someone who modifies the client code.

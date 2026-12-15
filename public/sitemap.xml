@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://csv-import-preflight.vercel.app/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/app/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/guides/validate-csv/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/guides/remove-duplicates-from-csv/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/guides/crm-import-checklist/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/guides/check-csv-file-for-errors/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/guides/hubspot-phone-number-format/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/about/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/contact/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/privacy-policy/</loc></url>
-  <url><loc>https://csv-import-preflight.vercel.app/terms/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/app/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/guides/validate-csv/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/guides/remove-duplicates-from-csv/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/guides/crm-import-checklist/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/guides/check-csv-file-for-errors/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/guides/hubspot-phone-number-format/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/about/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/contact/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/privacy-policy/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/terms/</loc></url>
 </urlset>

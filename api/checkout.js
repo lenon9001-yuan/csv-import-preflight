@@ -12,12 +12,15 @@ export default async function handler(req, res) {
 
   const mode = process.env.VITE_CHECKOUT_MODE;
   const key = process.env.STRIPE_SECRET_KEY;
-  const origin = process.env.CHECKOUT_ORIGIN
+  const primaryOrigin = process.env.CHECKOUT_ORIGIN
     || (mode === 'test' && process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null);
-  if (!['test', 'live'].includes(mode) || !new RegExp(`^(sk|rk)_${mode}_`).test(key ?? '') || !origin) {
+  if (!['test', 'live'].includes(mode) || !new RegExp(`^(sk|rk)_${mode}_`).test(key ?? '') || !primaryOrigin) {
     return reply(res, 503, { error: 'Checkout is unavailable right now.' });
   }
-  if (req.headers.origin !== origin || !req.headers['content-type']?.startsWith('application/json')) {
+  const origin = req.headers.origin;
+  const additionalOrigin = mode === 'live' ? process.env.CHECKOUT_ADDITIONAL_ORIGIN : null;
+  if (!origin || (origin !== primaryOrigin && origin !== additionalOrigin)
+    || !req.headers['content-type']?.startsWith('application/json')) {
     return reply(res, 403, { error: 'Checkout must be opened from the tool.' });
   }
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://csv-import-preflight.vercel.app/sitemap.xml
+Sitemap: https://www.csvpreflight.fyi/sitemap.xml

@@ -77,3 +77,20 @@ test('blocks cross-origin checkout and a key in the wrong mode', async () => {
   expect((await send({ action: 'create', fileId, attempt })).status).toBe(503);
   expect(fetch).not.toHaveBeenCalled();
 });
+
+test('returns live checkout to the originating site during a domain move', async () => {
+  const newOrigin = 'https://www.csvpreflight.fyi';
+  const body = { action: 'create', fileId, attempt };
+  vi.stubEnv('CHECKOUT_ADDITIONAL_ORIGIN', newOrigin);
+  expect((await send(body, newOrigin)).status).toBe(403);
+
+  vi.stubEnv('VITE_CHECKOUT_MODE', 'live');
+  vi.stubEnv('STRIPE_SECRET_KEY', 'rk_live_mock');
+  fetch.mockImplementation(async () => Response.json({ id: 'cs_live_example0123456789' }));
+  for (const allowedOrigin of [newOrigin, origin]) {
+    expect((await send(body, allowedOrigin)).status).toBe(200);
+    expect(fetch.mock.lastCall[1].body.get('success_url')).toBe(`${allowedOrigin}/app/?checkout=complete`);
+    expect(fetch.mock.lastCall[1].body.get('cancel_url')).toBe(`${allowedOrigin}/app/?checkout=cancelled`);
+  }
+  expect((await send(body, 'https://unrelated.test')).status).toBe(403);
+});
