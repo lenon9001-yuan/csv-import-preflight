@@ -40,7 +40,12 @@
           <a href="/screenshots/guide-duplicate-row.jpg"><img src="/screenshots/guide-duplicate-row.jpg" width="981" height="154" alt="Duplicate results showing source row 4 and its exact email match to source row 2" loading="lazy" /></a>
           <figcaption>The Duplicates filter shows the matching field and earlier source row.</figcaption>
         </figure>
-          <p>After export, <code>duplicates.csv</code> includes <code>_source_row</code>, <code>_duplicate_of_row</code>, and <code>_duplicate_key</code>. Compare the rows if you need details from both. The check covers the file you open. For matches against records already in your CRM, review the destination’s import rules.</p>
+          <p>After export, read <code>_source_row</code> for the later row, <code>_duplicate_of_row</code> for the retained row, and <code>_duplicate_key</code> for the matched column and value. In this example, those values are <code>4</code>, <code>2</code>, and <code>Email:maya@north.co</code>.</p>
+        </section>
+        <section>
+          <h2>Choose which record to keep</h2>
+          <p>The first passing match in file order is the one kept in <code>clean.csv</code>. If your policy is to keep the newest version, sort your working copy by the appropriate date with the newest rows first, then run the preview again. If the rows contain different useful details, combine those fields in the source before you rerun the check.</p>
+          <p>Matching is exact and covers the current file. Variations such as two different addresses for the same person still need review. For contacts already in HubSpot, use the <a href="/guides/crm-import-checklist/">HubSpot import checklist</a> to choose the identifier for the update.</p>
         </section>
         <nav class="guide-related" aria-label="Related guides">
           <h2>Related guides</h2>

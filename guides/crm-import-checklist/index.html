@@ -26,12 +26,13 @@
         <p>Start with one row per contact. Before importing a list from a trade show, partner, or legacy spreadsheet, check which rows are usable and which need follow-up. Keep a copy of the source file to compare with the import summary.</p>
         <section>
           <h2>Set up your contact columns</h2>
-          <p>Use a header for each field you plan to map, such as First Name, Last Name, Email, and Phone. Decide which fields your team requires. If you are updating known contacts, confirm whether your HubSpot import should match on Email or Record ID. Keep an event or source column if your team plans to map that information in HubSpot. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import file requirements</a>.</p>
+          <p>Use a header for each property you plan to map. For new contacts, include Email and add fields such as First Name, Last Name, or Phone as needed. For updates, include the identifier your import will use, such as the contact's Email or the Record ID exported from HubSpot. Keep an event or source column if your team plans to map that information. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import file requirements</a>.</p>
           <p>If the source is Excel, export the relevant sheet as a CSV for this check. CSV Import Preflight accepts one CSV at a time, up to 20 MB and 200 columns. UTF-8 and 50,000 data rows or fewer are recommended.</p>
         </section>
         <section>
           <h2>Review the list before uploading</h2>
-          <p>Map email, phone, and date columns. Choose the fields that must be present, then preview the list. With the tool’s built-in fictional list and default rules, 4 of 8 rows are ready, 3 need correction, and 1 repeats an earlier contact. Check the rejected and duplicate rows before deciding which file to use.</p>
+          <p>Map email, phone, and date columns. Choose the fields that must be present, then preview the list. For example, if your update uses Record ID and some contacts have no email, adapt the required fields to that update before running the preview.</p>
+          <p>To reproduce the result below, click <strong>Load fictional sample</strong> and <strong>Preview results</strong> with the default rules. Of the 8 contact rows, 4 are ready, 3 need correction, and 1 repeats an earlier contact. Check the <strong>Rejected</strong> and <strong>Duplicates</strong> filters before using <code>clean.csv</code>.</p>
         <figure class="guide-evidence">
           <a href="/screenshots/guide-sample-counts.jpg"><img src="/screenshots/guide-sample-counts.jpg" width="981" height="110" alt="Results for eight fictional contacts with four ready, three rejected, and one duplicate" loading="lazy" /></a>
           <figcaption>This is a pre-import preview in CSV Import Preflight using fictional data.</figcaption>
@@ -39,7 +40,12 @@
         </section>
         <section>
           <h2>Map and verify the import in HubSpot</h2>
-          <p>Download <code>clean.csv</code> and try a small batch first. Select the import mode that matches your task, check the mapped properties, then compare the new and updated counts with your expectations. Review HubSpot’s error details for any rows it skips. CRM-specific properties, existing records, and import permissions are checked in HubSpot. <a href="https://knowledge.hubspot.com/import-and-export/import-records-for-a-single-object">HubSpot’s single-object import steps</a> and <a href="https://knowledge.hubspot.com/import-and-export/troubleshoot-import-errors">import error reference</a>.</p>
+          <ol>
+            <li>Download <code>clean.csv</code> and prepare a small batch. Keep the original and a copy of the exact file you import.</li>
+            <li>In HubSpot, select the contact import mode for creating, updating, or doing both. Confirm the unique identifier and verify the column-to-property mappings.</li>
+            <li>Compare the created and updated counts with your expectations. If HubSpot reports an error, use its import error details and the exact uploaded file to find the affected record. Use <code>full-report.csv</code> separately to trace checks and edits in the original source.</li>
+          </ol>
+          <p>Review HubSpot-specific property requirements, existing contacts, and import permissions in HubSpot. <a href="https://knowledge.hubspot.com/import-and-export/import-records-for-a-single-object">HubSpot’s single-object import steps</a> and <a href="https://knowledge.hubspot.com/import-and-export/troubleshoot-import-errors">import error reference</a>.</p>
         </section>
         <nav class="guide-related" aria-label="Related guides">
           <h2>Related guides</h2>

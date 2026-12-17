@@ -27,13 +27,18 @@
         <section>
           <h2>1. Check the file structure</h2>
           <p>Use a CSV with one header row and at least one data row. Give every column a unique header and check that each row has the same number of fields as the header. If a value contains a comma, such as a street address, enclose the value in double quotes.</p>
-          <p>The validator accepts one CSV at a time, up to 20 MB and 200 columns. Use UTF-8 for names and addresses with accented characters. We recommend 50,000 rows or fewer per file.</p>
+          <p>CSV Import Preflight accepts one <code>.csv</code> file at a time, up to <strong>20 MB</strong> and <strong>200 columns</strong>. Use UTF-8 for accented characters and non-Latin names. For browser performance, we recommend <strong>50,000 data rows or fewer</strong> per file.</p>
           <p>See two real parser messages in the <a href="/guides/check-csv-file-for-errors/">CSV file errors guide</a>.</p>
         </section>
         <section>
           <h2>2. Map contact fields and review formats</h2>
-          <p>Select the columns that must have values for your import. Map the email, phone, and date columns you want checked. Set the default country for phone numbers without a country code. For dates such as <code>03/04/2026</code>, select the date order used in the source file.</p>
-          <p>The validator checks email syntax, standardizes valid phone numbers to international format, and converts supported dates to <code>YYYY-MM-DD</code>. Mailbox verification requires a separate service.</p>
+          <ul>
+            <li><strong>Required fields.</strong> Select the columns that must have a value. A cell containing only spaces counts as blank.</li>
+            <li><strong>Email.</strong> The mapped address is trimmed, lowercased, and checked for syntax. Mailbox verification requires a separate service.</li>
+            <li><strong>Phone.</strong> Choose the country for local numbers. Valid numbers are standardized to international format.</li>
+            <li><strong>Date.</strong> Valid dates become <code>YYYY-MM-DD</code>. With <strong>Do not guess</strong>, <code>03/04/2026</code> is flagged. Select day-first or month-first only after confirming the source convention.</li>
+            <li><strong>Contact cleanup.</strong> Optionally map name, company, country, or address for basic formatting, then review the proposed edits.</li>
+          </ul>
           <p>Follow the <a href="/guides/hubspot-phone-number-format/">phone formatting example</a> for a before-and-after preview.</p>
         </section>
         <section>
@@ -44,7 +49,21 @@
         </section>
         <section id="sample">
           <h2>What happens to the eight sample contacts?</h2>
-          <p>In the app, select <strong>Load fictional sample</strong>, keep the default rules, and select <strong>Preview results</strong>. Source row 1 is the header.</p>
+          <p>In the app, select <strong>Load fictional sample</strong>, keep the default rules, and select <strong>Preview results</strong>. You can also <a href="/samples/sample-contacts.csv" download>download the eight-row sample CSV</a> to compare the source values with the preview. Source row 1 is the header.</p>
+          <figure class="guide-flow" aria-labelledby="sample-flow-caption">
+            <figcaption id="sample-flow-caption">CSV validation flow with the built-in sample</figcaption>
+            <div class="guide-flow-step"><strong>Source CSV</strong><span>8 contact rows · 9 columns</span></div>
+            <span class="guide-flow-arrow" aria-hidden="true">↓</span>
+            <div class="guide-flow-step"><strong>Validate and check for duplicates</strong><span>Check mapped fields, then match passing rows by email or phone.</span></div>
+            <span class="guide-flow-arrow" aria-hidden="true">↓</span>
+            <ul class="guide-flow-results" aria-label="Three row outcomes">
+              <li><strong>4 ready</strong><span>Rows 2, 3, 5, and 8</span></li>
+              <li><strong>3 rejected</strong><span>Rows 6, 7, and 9</span></li>
+              <li><strong>1 duplicate</strong><span>Row 4 matches row 2</span></li>
+            </ul>
+            <span class="guide-flow-arrow" aria-hidden="true">↓</span>
+            <div class="guide-flow-step"><strong>4 CSV exports</strong><span>The full report includes all 8 rows across the three outcomes.</span></div>
+          </figure>
           <p><strong>Ready, 4 rows.</strong> Rows 2, 3, 5, and 8 pass the checks. Row 2’s email is lowercased and its phone is standardized. Row 3’s date becomes <code>2026-08-21</code>.</p>
           <p><strong>Rejected, 3 rows.</strong> Row 6 is missing a required first name. Row 7 has an invalid email and a February 31 date. Row 9 has an invalid phone number.</p>
           <p><strong>Duplicate, 1 row.</strong> Row 4 matches row 2 after its email is trimmed and lowercased. The duplicate export points back to row 2.</p>
@@ -55,7 +74,30 @@
         </section>
         <section id="exports">
           <h2>Which CSV should you import?</h2>
-          <p><strong><code>clean.csv</code></strong> contains the rows that passed your checks. Review and map its headers before importing. <strong><code>rejected.csv</code></strong> keeps original values and lists issues to correct. <strong><code>duplicates.csv</code></strong> identifies the earlier row that matched. <strong><code>full-report.csv</code></strong> records the status, issues, and changes for every source row.</p>
+          <table class="guide-exports">
+            <caption>Four exports from the same test run</caption>
+            <thead>
+              <tr><th scope="col">File</th><th scope="col">Sample rows</th><th scope="col">When to use it</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>clean.csv</code></th><td>4</td>
+                <td><strong>Prepare the CRM import.</strong> Rows 2, 3, 5, and 8 passed. In source row 3, the date becomes <code>2026-08-21</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>rejected.csv</code></th><td>3</td>
+                <td><strong>Fix the source and rerun.</strong> The original values and issue codes point to rows 6, 7, and 9. Row 6 is missing a required first name.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>duplicates.csv</code></th><td>1</td>
+                <td><strong>Review the match.</strong> Source row 4 points back to row 2. Compare both rows before deciding which details to keep.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>full-report.csv</code></th><td>8</td>
+                <td><strong>Trace every source row.</strong> Review statuses, issues, and recorded changes together. For example, row 2 shows the email lowercasing and phone normalization.</td>
+              </tr>
+            </tbody>
+          </table>
           <figure class="guide-evidence">
             <a href="/screenshots/guide-export-options.jpg"><img src="/screenshots/guide-export-options.jpg" width="981" height="365" alt="Four CSV export options and their row counts below the US$5 checkout button" loading="lazy" /></a>
             <figcaption>The preview shows how many rows each of the four download files will contain.</figcaption>

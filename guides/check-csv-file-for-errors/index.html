@@ -36,17 +36,22 @@ Alex,alex@example.com,other@example.com</code></pre>
         </section>
         <section>
           <h2>Check how many values each row has</h2>
-          <p>This file has three headers and four values on the second line. Delete the stray field or add a header if it belongs in the data. If a single field includes a comma, wrap that field in double quotes.</p>
+          <p>This file has three headers and four values on the second line. Delete the stray field or add a header if it belongs in the data.</p>
           <pre><code>First Name,Email,Phone
 Alex,alex@example.com,0195550101,extra</code></pre>
         <figure class="guide-evidence">
           <a href="/screenshots/guide-extra-field.jpg"><img src="/screenshots/guide-extra-field.jpg" width="981" height="47" alt="CSV error on row 2 showing that three fields were expected and four were parsed" loading="lazy" /></a>
-          <figcaption>Row 2 points to the first data line below the header.</figcaption>
+          <figcaption>Row 2 is the first data record in this file.</figcaption>
         </figure>
+          <p>A common cause is an unquoted comma inside an address. Quotes keep the entire address in a single CSV field. If a row has too few fields, include the comma for an intentionally empty trailing cell so the field count still matches the headers.</p>
+          <pre><code>First Name,Email,Address
+Alex,alex@example.com,"12 Cedar Lane, Apt 4"
+Sam,sam@example.com,</code></pre>
         </section>
         <section>
           <h2>Run the checks again after editing</h2>
-          <p>Save as UTF-8 CSV and reopen the file. The validator accepts a header row plus at least one data row, with a maximum of 20 MB and 200 columns. Once the source preview appears, choose the field rules and run the results preview. Structural errors are handled before the row-level checks.</p>
+          <p>Save as UTF-8 CSV and reopen the file. The validator accepts a header row plus at least one data row, with a maximum of 20 MB and 200 columns. If it reports another parser error, fix that error and reopen the file again. Once you see the source preview, select <strong>Preview results</strong> to check your mapped fields.</p>
+          <p>A file can open successfully and still have rejected rows. For example, <code>alex-at-example.com</code> fits in a CSV cell but fails the email check when that column is mapped. Review the <strong>Rejected</strong> filter for the field and reason. Correct the source value, then rerun the preview.</p>
         </section>
         <nav class="guide-related" aria-label="Related guides">
           <h2>Related guides</h2>

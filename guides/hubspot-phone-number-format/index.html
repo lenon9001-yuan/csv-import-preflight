@@ -26,7 +26,7 @@
         <p>Use a consistent international format for the phone column in your contact CSV. Know the country for numbers without a prefix. If the list contains local numbers from several countries, confirm their country codes before applying a single default to the entire file.</p>
         <section>
           <h2>Map the phone field and choose its default country</h2>
-          <p>Choose the phone column under <strong>Field map</strong>. Select the appropriate <strong>Default phone country</strong> for local numbers. Choose <strong>International + numbers only</strong> if each populated entry already includes its country code. If every row needs a phone value, also select Phone under <strong>Required fields</strong>.</p>
+          <p>Choose the phone column under <strong>Field map</strong>. Select the appropriate <strong>Default phone country</strong> for local numbers. Choose <strong>International + numbers only</strong> if each populated entry already includes its country code. If every row needs a phone value, also select Phone under <strong>Required fields</strong>. Otherwise, blank phone cells can pass that check.</p>
         <figure class="guide-evidence">
           <a href="/screenshots/guide-phone-country.jpg"><img src="/screenshots/guide-phone-country.jpg" width="979" height="201" alt="Default phone country set to Malaysia plus 60 in the CSV tool" loading="lazy" /></a>
           <figcaption>The fictional example uses Malaysia as the default for local numbers.</figcaption>
@@ -43,7 +43,11 @@
           <a href="/screenshots/guide-phone-results.jpg"><img src="/screenshots/guide-phone-results.jpg" width="981" height="242" alt="Result table showing two normalized international phone numbers and one rejected value" loading="lazy" /></a>
           <figcaption>The preview shows two ready rows and the reason the third was rejected.</figcaption>
         </figure>
-          <p>Correct or confirm rejected values before importing. When opening a CSV in a spreadsheet editor, treat the phone column as text to preserve leading zeros and the leading plus. The tool exports the base international number, so keep any extensions from the source and append them before import where needed. HubSpot accepts extensions in the form <code>+11234567890 ext123</code>. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import file formatting reference</a>.</p>
+        </section>
+        <section>
+          <h2>Check the final phone values before importing</h2>
+          <p>Correct rejected numbers before importing. In a spreadsheet editor, import the phone column as text to preserve leading zeros and the plus sign. The CSV export can prefix <code>+</code> values with an apostrophe as spreadsheet protection. Check the raw CSV or a HubSpot test import for a visible apostrophe, and remove it from the affected phone cells in your HubSpot import copy if needed.</p>
+          <p>Keep any extensions from the source. The normalizer returns the base international number. For the final HubSpot import file, append any required extension in a form such as <code>+11234567890 ext123</code>. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import file formatting reference</a>.</p>
         </section>
         <nav class="guide-related" aria-label="Related guides">
           <h2>Related guides</h2>

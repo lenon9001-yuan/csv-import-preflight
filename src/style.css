@@ -200,6 +200,36 @@ footer p { font-family: 'Fragment Mono', monospace; }
 .guide-evidence { margin: 24px 0 28px; }
 .guide-evidence img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 .guide-evidence figcaption { color: #44536e; font-size: 14px; line-height: 1.6; margin-top: 8px; }
+.guide-flow, .guide-exports { margin: 24px 0 28px; }
+.guide-flow {
+  padding: clamp(12px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f9ff;
+  text-align: center;
+}
+.guide-flow figcaption, .guide-exports caption { margin-bottom: 12px; font-weight: 700; }
+.guide-flow-step, .guide-flow-results li {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.guide-flow-step span, .guide-flow-results span { color: #44536e; font-size: 14px; line-height: 1.45; }
+.guide-flow-arrow { display: block; padding: 4px 0; color: var(--blue); font-size: 20px; }
+.guide-flow-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-exports { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.guide-exports caption { text-align: left; }
+.guide-exports th, .guide-exports td { padding: 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.guide-exports thead { background: #f0f4ff; }
+.guide-exports tbody th { background: #f7f9ff; }
+@media (max-width: 520px) {
+  .guide-flow-results { grid-template-columns: 1fr; }
+  .guide-exports { font-size: 14px; }
+  .guide-exports th, .guide-exports td { padding: 7px; }
+}
 .info-content pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); background: white; border-radius: 8px; }
 .guide-related li { margin-bottom: 8px; }
 .page-date { font-size: 13px !important; }
