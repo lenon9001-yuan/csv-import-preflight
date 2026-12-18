@@ -41,7 +41,7 @@
           <p class="hero-lede">Remove duplicate contacts, find invalid emails and phone numbers, fix date formats, and export a clean CSV. Your file stays in your browser.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="/app/">Preview CSV results free</a>
-            <a class="text-link" href="#features">See what it fixes <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#product-tour">See what it fixes <span aria-hidden="true">↓</span></a>
           </div>
           <ul class="proof-strip" aria-label="Product principles">
             <li><span>✓</span>Runs locally</li>
@@ -54,33 +54,84 @@
           <div class="card-titlebar">
             <div>
               <span class="file-icon">CSV</span>
-              <div><strong>contacts_august.csv</strong><small>1,248 rows · 9 columns</small></div>
+              <div><strong>sample-contacts.csv</strong><small>8 rows · 9 columns</small></div>
             </div>
             <span class="local-badge">LOCAL</span>
           </div>
           <div class="scan-rail" aria-label="Sample file status">
-            <div class="rail-label"><span>Preflight status</span><strong id="scan-status">Ready to inspect</strong></div>
-            <div class="rail-track"><i id="scan-progress"></i></div>
+            <div class="rail-label"><span>Fictional sample</span><strong>Preflight complete</strong></div>
+            <div class="rail-track" aria-hidden="true"><i></i></div>
           </div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Row</th><th>Email</th><th>Phone</th><th>Status</th></tr></thead>
               <tbody>
-                <tr><td>0182</td><td>maya@north.co</td><td>+60 12 884 0931</td><td><span class="status status-ready">Ready</span></td></tr>
-                <tr class="issue-row"><td>0183</td><td>liam@acme</td><td>012-44</td><td><span class="status status-error">2 issues</span></td></tr>
-                <tr class="issue-row"><td>0184</td><td>maya@north.co</td><td>+60128840931</td><td><span class="status status-warn">Duplicate</span></td></tr>
-                <tr><td>0185</td><td>ana@lumen.io</td><td>+44 7700 900321</td><td><span class="status status-ready">Ready</span></td></tr>
+                <tr><td>2</td><td>maya@north.co</td><td>+60128840931</td><td><span class="status status-ready">Ready</span></td></tr>
+                <tr><td>3</td><td>liam@example.com</td><td>+60175550182</td><td><span class="status status-ready">Ready</span></td></tr>
+                <tr class="issue-row"><td>4</td><td>maya@north.co</td><td>+60128840931</td><td><span class="status status-warn">Duplicate</span></td></tr>
+                <tr class="issue-row"><td>9</td><td>kai@example.com</td><td>12345</td><td><span class="status status-error">Invalid phone</span></td></tr>
               </tbody>
             </table>
           </div>
-          <div class="results" id="results" aria-live="polite">
-            <div><strong>1,193</strong><span>ready rows</span></div>
-            <div><strong>31</strong><span>need review</span></div>
-            <div><strong>24</strong><span>duplicates</span></div>
+          <div class="results">
+            <div><strong>4</strong><span>ready rows</span></div>
+            <div><strong>3</strong><span>need review</span></div>
+            <div><strong>1</strong><span>duplicates</span></div>
           </div>
-          <button class="scan-button" id="scan-button" type="button"><span>Run sample preflight</span><kbd>↵</kbd></button>
+          <a class="scan-button" href="#product-tour"><span>See this sample before and after</span><span aria-hidden="true">↓</span></a>
           <p class="card-footnote"><span aria-hidden="true">◆</span> Sample data only. The full product processes files in your browser.</p>
         </div>
+      </section>
+
+      <section class="csv-example section" id="product-tour" aria-labelledby="csv-example-title">
+        <div class="service-heading">
+          <h2 id="csv-example-title">What a CSV looks like before and after cleaning</h2>
+          <p>A CSV is a plain-text table. The first row usually gives the column names, and each row below can hold one contact. Excel or Google Sheets can display a CSV as a familiar grid. If your file ends in <code>.xlsx</code>, export the sheet as CSV first.</p>
+          <p><a href="/samples/sample-contacts.csv" download>Download the fictional sample CSV</a> to open it yourself.</p>
+        </div>
+
+        <div class="csv-example-source">
+          <figure>
+            <figcaption><strong>As plain text</strong><span>Two contacts and the first three columns from our sample.</span></figcaption>
+            <pre><code>First Name,Last Name,Email
+MAYA,Tan,Maya@North.co
+Liam,Chen,liam@example.com</code></pre>
+          </figure>
+          <figure>
+            <figcaption><strong>As rows and columns</strong><span>The same file in our tool’s source preview, before cleaning.</span></figcaption>
+            <a href="/screenshots/map-fields.jpg"><img src="/screenshots/csv-source-preview-2026-12-18.webp" width="553" height="198" alt="CSV source preview with First Name, Last Name, Email, Phone and Signup Date columns. The first contact is MAYA Tan, with email Maya@North.co." loading="lazy" /></a>
+          </figure>
+        </div>
+
+        <div class="csv-example-step">
+          <h3>Which values change?</h3>
+          <p>The tool standardizes mapped values and shows optional edits for review. Here are changes from the same sample.</p>
+          <table class="csv-example-table">
+            <caption>Actual examples from source rows 2 and 3</caption>
+            <thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Email · row 2</th><td><code>Maya@North.co</code></td><td><code>maya@north.co</code></td></tr>
+              <tr><th scope="row">Phone · row 2</th><td><code>+60 12-884 0931</code></td><td><code>+60128840931</code></td></tr>
+              <tr><th scope="row">Signup date · row 3</th><td><code>21/08/2026</code></td><td><code>2026-08-21</code></td></tr>
+              <tr><th scope="row">First name · row 2</th><td><code>MAYA</code></td><td><code>Maya</code> <small>Optional</small></td></tr>
+            </tbody>
+          </table>
+          <figure>
+            <a href="/screenshots/review-changes.jpg"><img src="/screenshots/csv-before-after-2026-12-18.webp" width="887" height="184" alt="Original and proposed values for source row 2 in the tool. MAYA becomes Maya, extra spaces are removed from the company and address, and Malaysia becomes MY." loading="lazy" /></a>
+            <figcaption><span>Actual review screen with optional contact cleanup enabled. Review name, company, country and address edits before applying them.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="csv-example-step">
+          <h3>Which rows are set aside?</h3>
+          <p>From 8 fictional contacts, <strong>4 pass, 3 need correction, and 1 is a duplicate</strong>. The tool keeps the first passing match and puts the later match in a separate file. An invalid email goes to the rejected list so you can verify and correct it.</p>
+          <figure>
+            <a href="/screenshots/review-changes.jpg"><img src="/screenshots/csv-test-results-2026-12-18.webp" width="930" height="112" alt="Test results: 8 total rows, 4 ready, 3 rejected and 1 duplicate. The 4 auto-fixed rows are included in the 4 ready rows." loading="lazy" /></a>
+            <figcaption><span>Actual product results. Auto-fixed rows are included in the ready count.</span></figcaption>
+          </figure>
+          <p><a href="/guides/validate-csv/#exports">See what each of the four export files contains</a>.</p>
+        </div>
+        <a class="button button-primary" href="/app/">Try the fictional sample</a>
       </section>
 
       <section class="features section" id="features">
@@ -180,20 +231,6 @@
           <article><span class="service-tag">Reviewable results</span><h3>Separate what needs attention</h3><p>Find exact duplicate contacts and keep rejected records visible. Download the four files, including a full report with row-level findings.</p><a class="text-link" href="#product-tour">See sample results ↓</a></article>
           <article><span class="service-tag">Talk to the maker</span><h3>Discuss your import setup</h3><p>Ask about field mapping, required values, or duplicate rules for your next CRM import. Share your workflow and we can agree on the next steps.</p><a class="text-link" href="/contact/">Contact Lenon →</a></article>
         </div>
-      </section>
-
-      <section class="product-tour section" id="product-tour">
-        <div class="service-heading">
-          <span class="section-kicker">Inside the tool</span>
-          <h2>See the checks.<br />Review the changes.</h2>
-          <p>These screenshots use the built-in fictional contact list. With default rules, 4 of 8 rows are ready, 3 need correction, and 1 is a duplicate. <a href="/guides/validate-csv/#sample">See what happened to each row</a>.</p>
-        </div>
-        <div class="tour-grid">
-          <figure><a href="/screenshots/map-fields.jpg" target="_blank" rel="noopener" aria-label="View full screenshot of column mapping"><img src="/screenshots/map-fields.jpg" alt="CSV cleaner showing nine source columns and optional contact cleanup rules." width="1400" height="1600" loading="lazy" /></a><figcaption><span>01 · Choose your rules</span><h3>Match columns to the right checks.</h3><p>Map email, phone, and date columns, then choose any optional contact cleanup.</p></figcaption></figure>
-          <figure><a href="/screenshots/review-changes.jpg" target="_blank" rel="noopener" aria-label="View full screenshot of proposed contact edits"><img src="/screenshots/review-changes.jpg" alt="Review screen comparing original contact values with proposed name, country, company and address edits." width="1400" height="1600" loading="lazy" /></a><figcaption><span>02 · Review proposed edits</span><h3>Compare original and proposed values.</h3><p>See each suggested contact edit before applying it, or go back and adjust the rules.</p></figcaption></figure>
-          <figure><a href="/screenshots/export-results.jpg" target="_blank" rel="noopener" aria-label="View full screenshot of results and CSV downloads"><img src="/screenshots/export-results.jpg" alt="CSV results showing ready, rejected and duplicate counts, with four CSV download options." width="1400" height="1600" loading="lazy" /></a><figcaption><span>03 · Download your results</span><h3>Four files with clear purposes.</h3><p>Get clean.csv, rejected.csv, duplicates.csv, and full-report.csv.</p></figcaption></figure>
-        </div>
-        <a class="button button-primary" href="/app/">Try the fictional sample</a>
       </section>
 
       <section class="beta section" id="beta">
