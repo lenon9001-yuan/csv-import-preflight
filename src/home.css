@@ -1,7 +1,7 @@
-.rail-track i { display: block; width: 100%; height: 100%; background: var(--green); border-radius: inherit; }
-.results { opacity: 1; filter: none; }
+#demo .rail-track i { display: block; width: 100%; height: 100%; background: var(--green); border-radius: inherit; }
+#demo .results { opacity: 1; filter: none; }
 
-.csv-example { padding-block: clamp(32px, 6vw, 72px); background: white; border-block: 1px solid var(--line); }
+.section.csv-example { padding-block: clamp(32px, 6vw, 72px); background: white; border-block: 1px solid var(--line); }
 .csv-example .service-heading { max-width: 850px; margin-bottom: 28px; }
 .csv-example h3 { margin: 0 0 10px; font-size: clamp(23px, 4vw, 32px); letter-spacing: -.025em; }
 .csv-example p { color: #53617a; line-height: 1.65; }
