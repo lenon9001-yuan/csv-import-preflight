@@ -4,6 +4,7 @@ import { processRows } from './cleaner/engine.js';
 import { createExportBundle, downloadCsv } from './cleaner/export.js';
 import { MAX_RECOMMENDED_ROWS, parseCsvFile } from './cleaner/parse.js';
 import { setupCheckout } from './checkout.js';
+import { setupAnalytics, trackCsvPreviewSuccess } from './analytics.js';
 
 const state = {
   file: null,
@@ -389,6 +390,7 @@ async function runPreflight() {
     if (!renderContactPreview()) state.bundle = createExportBundle(state.result, state.parsed.headers);
     renderResults();
     showStage(3);
+    trackCsvPreviewSuccess();
   } catch (error) {
     showError(error.message || 'The preflight could not be completed.');
   } finally {
@@ -481,3 +483,4 @@ $$('[data-download]').forEach((button) => button.addEventListener('click', () =>
 }));
 
 showStage(1);
+setupAnalytics('/app/');
