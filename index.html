@@ -15,6 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/home-reading.css" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -132,6 +133,47 @@ Liam,Chen,liam@example.com</code></pre>
           <p><a href="/guides/validate-csv/#exports">See what each of the four export files contains</a>.</p>
         </div>
         <a class="button button-primary" href="/app/">Try the fictional sample</a>
+      </section>
+
+      <section class="csv-reading section" id="import-problems" aria-labelledby="import-problems-title">
+        <div class="service-heading">
+          <h2 id="import-problems-title">Three CSV problems to fix before you import</h2>
+          <p>Start with the symptom you see. The examples below use fictional data and actual results from the tool.</p>
+        </div>
+        <article>
+          <div>
+            <h3>The file has more values than columns</h3>
+            <p>If a row has an extra field, check for a comma inside a value such as a street address. Wrap the whole address in double quotes so the comma stays inside one field. Then reopen the file and check the row again.</p>
+            <a href="/guides/check-csv-file-for-errors/">See common CSV errors and fixes <span aria-hidden="true">→</span></a>
+          </div>
+          <figure>
+            <a href="/screenshots/guide-extra-field.jpg"><img src="/screenshots/guide-extra-field.jpg" width="981" height="47" alt="The CSV checker flags row 2, where it found four fields and expected three." loading="lazy" decoding="async" /></a>
+            <figcaption>The checker shows the first row it can’t read and the expected field count.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <div>
+            <h3>The same contact appears twice</h3>
+            <p>In the fictional sample, rows 2 and 4 match after the email is trimmed and lowercased. The tool keeps the first passing row and lists the later match separately. Compare both rows before deciding which contact details to keep.</p>
+            <a href="/guides/remove-duplicates-from-csv/">See how CSV duplicate matching works <span aria-hidden="true">→</span></a>
+          </div>
+          <figure>
+            <a href="/screenshots/guide-duplicate-row.jpg"><img src="/screenshots/guide-duplicate-row.jpg" width="981" height="154" alt="The duplicates preview shows that source row 4 matches source row 2 on email." loading="lazy" decoding="async" /></a>
+            <figcaption>The duplicate result points back to source row 2.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <div>
+            <h3>Phone numbers use different formats</h3>
+            <p>When a list uses local numbers, choose the country those numbers belong to. With Malaysia selected, <code>012-555 7766</code> becomes <code>+60125557766</code>. The tool flags <code>12345</code> for review.</p>
+            <a href="/guides/hubspot-phone-number-format/">See the phone number formatting example <span aria-hidden="true">→</span></a>
+          </div>
+          <figure>
+            <a href="/screenshots/guide-phone-results.jpg"><img src="/screenshots/guide-phone-results.jpg" width="981" height="242" alt="The phone preview shows two normalized Malaysian numbers and one rejected value." loading="lazy" decoding="async" /></a>
+            <figcaption>Two rows pass the phone check. The short value stays in the rejected list.</figcaption>
+          </figure>
+        </article>
+        <p>Ready to import? Follow the <a href="/guides/crm-import-checklist/">HubSpot contact import checklist</a> to map the columns and check a small batch.</p>
       </section>
 
       <section class="features section" id="features">
