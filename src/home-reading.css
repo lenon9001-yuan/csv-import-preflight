@@ -1,0 +1,28 @@
+.csv-reading.section {
+  padding-block: clamp(44px, 6vw, 80px);
+  scroll-margin-top: 24px;
+}
+
+.csv-reading .service-heading { margin-bottom: 24px; }
+.csv-reading .service-heading h2 { margin-top: 0; }
+.csv-reading article {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 20px clamp(24px, 5vw, 64px);
+  padding: clamp(24px, 4vw, 44px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.csv-reading h3 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 29px); line-height: 1.2; letter-spacing: -.025em; }
+.csv-reading p { margin: 0 0 12px; color: #53617a; line-height: 1.65; }
+.csv-reading a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.csv-reading figure { min-width: 0; margin: 0; }
+.csv-reading figure a { display: block; }
+.csv-reading img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; background: white; }
+.csv-reading figcaption { margin-top: 6px; color: #53617a; font-size: 13px; line-height: 1.5; }
+.csv-reading > p { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .csv-reading article { grid-template-columns: minmax(0, 1fr); }
+}
