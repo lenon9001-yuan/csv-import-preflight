@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { createHash } from 'node:crypto';
 import checkout from '../api/checkout.js';
 
 const origin = 'https://example.test';
@@ -36,9 +37,59 @@ test('sets the one-time price on the server and uses a stable retry key', async 
   await send(body);
   const [url, options] = fetch.mock.calls[0];
   expect(url).toBe('https://api.stripe.com/v1/checkout/sessions');
-  expect(options.body.get('line_items[0][price_data][unit_amount]')).toBe('500');
+  expect(options.body.get('line_items[0][price_data][unit_amount]')).toBe('600');
   expect(options.body.get('metadata[file_id]')).toBe(fileId);
   expect(options.headers['Idempotency-Key']).toBe(fetch.mock.calls[1][1].headers['Idempotency-Key']);
+});
+
+const proof = 'b'.repeat(64);
+const proofHash = createHash('sha256').update(proof).digest('hex');
+const annualRequest = { plan: 'annual', proof, sessionId };
+const annualSession = (status = 'active') => ({
+  status: 'complete', payment_status: 'paid', mode: 'subscription', livemode: false,
+  currency: 'usd', amount_total: 900, customer: 'cus_example',
+  metadata: { product: 'csv-annual-v1', proof_hash: proofHash },
+  subscription: {
+    status, customer: 'cus_example', metadata: { product: 'csv-annual-v1' },
+    items: { data: [{ quantity: 1, price: { currency: 'usd', unit_amount: 900, recurring: { interval: 'year', interval_count: 1 } } }] },
+  },
+});
+
+test('creates annual Checkout at US$9 a year without sending a CSV reference', async () => {
+  fetch.mockResolvedValue(Response.json({ id: sessionId, url: 'https://checkout.stripe.com/example' }));
+  expect((await send({ ...annualRequest, action: 'create', attempt, amount: 5 })).body.sessionId).toBe(sessionId);
+  const [, options] = fetch.mock.calls[0];
+  expect(options.body.get('mode')).toBe('subscription');
+  expect(options.body.get('line_items[0][price_data][unit_amount]')).toBe('900');
+  expect(options.body.get('line_items[0][price_data][recurring][interval]')).toBe('year');
+  expect(options.body.get('metadata[proof_hash]')).toBe(proofHash);
+  expect(options.body.get('metadata[file_id]')).toBeNull();
+  expect(options.body.toString()).not.toContain(proof);
+});
+
+test.each([['active', true], ['past_due', false], ['unpaid', false], ['canceled', false]])(
+  'annual verification handles a %s subscription',
+  async (status, active) => {
+    fetch.mockResolvedValue(Response.json(annualSession(status)));
+    expect((await send({ ...annualRequest, action: 'verify' })).body.active).toBe(active);
+  },
+);
+
+test('annual verification and billing reject the wrong recovery proof', async () => {
+  for (const action of ['verify', 'portal']) {
+    fetch.mockResolvedValueOnce(Response.json(annualSession()));
+    expect((await send({ ...annualRequest, action, proof: 'c'.repeat(64) })).status).toBe(403);
+  }
+  expect(fetch).toHaveBeenCalledTimes(2);
+});
+
+test('billing portal uses the verified Stripe customer', async () => {
+  fetch.mockResolvedValueOnce(Response.json(annualSession()));
+  fetch.mockResolvedValueOnce(Response.json({ url: 'https://billing.stripe.com/p/session/example' }));
+  expect((await send({ ...annualRequest, action: 'portal', customer: 'cus_other' })).body.url).toContain('billing.stripe.com');
+  const [url, options] = fetch.mock.lastCall;
+  expect(url).toBe('https://api.stripe.com/v1/billing_portal/sessions');
+  expect(options.body.get('customer')).toBe('cus_example');
 });
 
 test.each([

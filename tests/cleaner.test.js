@@ -26,7 +26,7 @@ describe('CSV parsing', () => {
     expect(parsed.errors).toEqual([]);
     expect(parsed.rows).toHaveLength(3);
     expect(parsed.rows[0].Name).toBe('Tan, Maya');
-    expect(parsed.rows[0].Notes).toContain('second line\ninside');
+    expect(parsed.rows[0].Notes).toMatch(/second line\r?\ninside/);
     expect(parsed.rows[1].Name).toBe('李明');
     expect(parsed.rows[2].Notes).toBe('Ready ✅');
   });

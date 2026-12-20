@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Validate CSV files up to 20 MB in your browser. Preview header errors, missing fields, invalid emails, and duplicates for free. Export all four files for US$5." />
+    <meta name="description" content="Validate CSV files up to 20 MB in your browser. Preview any file and clean and download up to 200 data rows free." />
     <meta name="theme-color" content="#eef3f9" />
     <link rel="canonical" href="https://www.csvpreflight.fyi/app/" />
     <title>CSV Validator and Checker | CSV Import Preflight</title>
@@ -206,10 +206,15 @@
           </section>
 
           <section class="export-section" id="export-section">
-            <div class="export-heading"><span class="mono-label">Export package</span><h2>Four files. No mystery.</h2><p>Each download has one job, so you can import clean records and review everything else separately.</p></div>
+            <div class="export-heading"><h2>Download your cleaned CSV</h2><p>Use the clean file for your CRM. Download the other files if you need to review exceptions or changes.</p></div>
             <div class="checkout-panel hidden" id="checkout-panel">
-              <p>Preview your results for free. One payment unlocks all four downloads for this CSV in this browser.</p>
-              <button class="primary-button" id="buy-exports" type="button">Unlock downloads</button>
+              <div id="checkout-offers">
+                <div class="checkout-offers">
+                  <div><button class="primary-button" id="buy-exports" type="button">Export this CSV — US$6</button><small>One payment for this source file.</small></div>
+                  <div><button class="primary-button" id="buy-annual" type="button">Annual Unlimited — US$9/year</button><small>Unlimited files. Renews annually. Cancel anytime.</small></div>
+                </div>
+                <p><a href="#annual-access">Already subscribed? Restore access.</a></p>
+              </div>
               <p id="checkout-status" role="status"></p>
             </div>
             <div class="export-grid">
@@ -220,6 +225,24 @@
             </div>
           </section>
         </section>
+      </section>
+      <section class="checkout-panel annual-access" id="annual-access" aria-labelledby="annual-access-title">
+        <h2 id="annual-access-title">Annual Unlimited access</h2>
+        <p id="annual-status" role="status"></p>
+        <button class="primary-button" id="buy-annual-access" type="button">Annual Unlimited — US$9/year</button>
+        <p>Renews annually. Cancel anytime.</p>
+        <button class="primary-button" id="manage-annual" type="button" hidden>Manage billing or cancel renewal</button>
+        <div id="annual-recovery-section" hidden>
+          <label for="annual-recovery-code">Your private recovery code</label>
+          <input id="annual-recovery-code" type="text" readonly spellcheck="false" autocomplete="off" />
+          <small>Save this code privately to restore access on another browser or device.</small>
+        </div>
+        <details>
+          <summary>Restore an annual purchase</summary>
+          <label for="annual-restore-code">Recovery code</label>
+          <input id="annual-restore-code" type="password" autocomplete="off" spellcheck="false" />
+          <button class="primary-button" id="restore-annual" type="button">Restore access</button>
+        </details>
       </section>
     </main>
 

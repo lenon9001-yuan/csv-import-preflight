@@ -1,7 +1,13 @@
-import { EXPORT_PRICE_CENTS, EXPORT_CURRENCY, EXPORT_ORDER } from '../src/checkout-price.js';
+import { createHash } from 'node:crypto';
+import {
+  ANNUAL_ORDER, ANNUAL_PRICE_CENTS, EXPORT_CURRENCY, EXPORT_ORDER, EXPORT_PRICE_CENTS, LEGACY_EXPORT_ORDER,
+} from '../src/checkout-price.js';
 
 const reply = (res, status, body) => res.status(status).json(body);
 const isSessionId = (value) => typeof value === 'string' && /^cs_(test|live)_[a-zA-Z0-9]{10,200}$/.test(value);
+const isReference = (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+const isAttempt = (value) => typeof value === 'string' && /^[a-f0-9-]{36}$/.test(value);
+const hashProof = (value) => createHash('sha256').update(value).digest('hex');
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -24,13 +30,13 @@ export default async function handler(req, res) {
     return reply(res, 403, { error: 'Checkout must be opened from the tool.' });
   }
 
-  const { action, fileId, sessionId, attempt } = req.body ?? {};
-  if (typeof fileId !== 'string' || !/^[a-f0-9]{64}$/.test(fileId)) {
-    return reply(res, 400, { error: 'Invalid file reference.' });
-  }
+  const { action, fileId, sessionId, attempt, proof, plan = 'single' } = req.body ?? {};
+  if (!['single', 'annual'].includes(plan)) return reply(res, 400, { error: 'Invalid plan.' });
+  const annual = plan === 'annual';
+  if (!isReference(annual ? proof : fileId)) return reply(res, 400, { error: 'Invalid checkout reference.' });
 
   async function stripe(path, options = {}) {
-    const result = await fetch(`https://api.stripe.com/v1/checkout/sessions${path}`, {
+    const result = await fetch(`https://api.stripe.com/v1${path}`, {
       ...options,
       headers: { Authorization: `Bearer ${key}`, 'Stripe-Version': '2026-09-30.endive', ...options.headers },
       signal: AbortSignal.timeout(10000),
@@ -40,14 +46,47 @@ export default async function handler(req, res) {
   }
 
   try {
+    if (annual && ['verify', 'portal'].includes(action) && isSessionId(sessionId)) {
+      const session = await stripe(`/checkout/sessions/${sessionId}?expand[]=subscription`);
+      if (session.metadata?.product !== ANNUAL_ORDER || session.metadata?.proof_hash !== hashProof(proof)
+        || session.mode !== 'subscription' || session.livemode !== (mode === 'live')
+        || session.currency !== EXPORT_CURRENCY || session.amount_total !== ANNUAL_PRICE_CENTS) {
+        return reply(res, 403, { error: 'This subscription does not match the recovery code.' });
+      }
+      const subscription = session.subscription;
+      const purchased = session.status === 'complete' && session.payment_status === 'paid'
+        && typeof session.customer === 'string' && subscription?.customer === session.customer
+        && subscription.metadata?.product === ANNUAL_ORDER;
+      const items = subscription?.items?.data;
+      const price = items?.[0]?.price;
+      const active = Boolean(purchased && subscription.status === 'active' && !subscription.pause_collection
+        && items?.length === 1 && items[0].quantity === 1 && price?.currency === EXPORT_CURRENCY
+        && price.unit_amount === ANNUAL_PRICE_CENTS && price.recurring?.interval === 'year'
+        && price.recurring.interval_count === 1);
+      if (action === 'portal') {
+        if (!purchased) return reply(res, 403, { error: 'Complete checkout before managing billing.' });
+        const portal = await stripe('/billing_portal/sessions', {
+          method: 'POST',
+          body: new URLSearchParams({ customer: session.customer, return_url: `${origin}/app/` }),
+        });
+        return reply(res, 200, { url: portal.url });
+      }
+      return reply(res, 200, {
+        active, purchased, canRestart: ['canceled', 'incomplete_expired'].includes(subscription?.status),
+        expired: session.status === 'expired',
+        url: session.status === 'open' ? session.url : null,
+      });
+    }
+
     if (action === 'verify' && isSessionId(sessionId)) {
-      const session = await stripe(`/${sessionId}?expand[]=payment_intent.latest_charge`);
-      const matches = session.metadata?.product === EXPORT_ORDER
+      const session = await stripe(`/checkout/sessions/${sessionId}?expand[]=payment_intent.latest_charge`);
+      const expected = { [LEGACY_EXPORT_ORDER]: 500, [EXPORT_ORDER]: EXPORT_PRICE_CENTS };
+      const matches = Object.hasOwn(expected, session.metadata?.product)
         && session.metadata?.file_id === fileId
         && session.mode === 'payment'
         && session.livemode === (mode === 'live')
         && session.currency === EXPORT_CURRENCY
-        && session.amount_total === EXPORT_PRICE_CENTS;
+        && session.amount_total === expected[session.metadata.product];
       if (!matches) return reply(res, 403, { error: 'This checkout does not match this file.' });
       const charge = session.payment_intent?.latest_charge;
       const paid = session.status === 'complete' && session.payment_status === 'paid'
@@ -55,23 +94,43 @@ export default async function handler(req, res) {
       return reply(res, 200, { paid, expired: session.status === 'expired', url: session.status === 'open' ? session.url : null });
     }
 
-    if (action === 'create' && typeof attempt === 'string' && /^[0-9a-f-]{36}$/.test(attempt)) {
+    if (action === 'create' && isAttempt(attempt)) {
+      const product = annual ? ANNUAL_ORDER : EXPORT_ORDER;
+      const configuredPrice = annual ? process.env.STRIPE_ANNUAL_PRICE_ID : process.env.STRIPE_SINGLE_PRICE_ID;
       const body = new URLSearchParams({
-        mode: 'payment',
+        mode: annual ? 'subscription' : 'payment',
         'allowed_payment_method_types[0]': 'card',
         'line_items[0][quantity]': '1',
-        'line_items[0][price_data][currency]': EXPORT_CURRENCY,
-        'line_items[0][price_data][unit_amount]': String(EXPORT_PRICE_CENTS),
-        'line_items[0][price_data][product_data][name]': 'CSV Import Preflight — Export one file',
-        'metadata[product]': EXPORT_ORDER,
-        'metadata[file_id]': fileId,
+        'metadata[product]': product,
         success_url: `${origin}/app/?checkout=complete`,
         cancel_url: `${origin}/app/?checkout=cancelled`,
       });
-      const session = await stripe('', {
+      if (/^price_[a-zA-Z0-9]+$/.test(configuredPrice ?? '')) {
+        const price = await stripe(`/prices/${configuredPrice}`);
+        if (!price.active || price.livemode !== (mode === 'live') || price.currency !== EXPORT_CURRENCY
+          || price.unit_amount !== (annual ? ANNUAL_PRICE_CENTS : EXPORT_PRICE_CENTS)
+          || (annual ? price.recurring?.interval !== 'year' || price.recurring.interval_count !== 1 : Boolean(price.recurring))) {
+          return reply(res, 503, { error: 'Checkout price is unavailable right now.' });
+        }
+        body.set('line_items[0][price]', configuredPrice);
+      } else {
+        body.set('line_items[0][price_data][currency]', EXPORT_CURRENCY);
+        body.set('line_items[0][price_data][unit_amount]', String(annual ? ANNUAL_PRICE_CENTS : EXPORT_PRICE_CENTS));
+        body.set('line_items[0][price_data][product_data][name]', annual
+          ? 'CSV Import Preflight — Annual Unlimited' : 'CSV Import Preflight — Export one file');
+        if (annual) body.set('line_items[0][price_data][recurring][interval]', 'year');
+      }
+      const reference = annual ? hashProof(proof) : fileId;
+      if (annual) {
+        body.set('metadata[proof_hash]', reference);
+        body.set('subscription_data[metadata][product]', ANNUAL_ORDER);
+      } else {
+        body.set('metadata[file_id]', reference);
+      }
+      const session = await stripe('/checkout/sessions', {
         method: 'POST',
         body,
-        headers: { 'Idempotency-Key': `${EXPORT_ORDER}-endive-${fileId}-${attempt}` },
+        headers: { 'Idempotency-Key': `${product}-endive-${reference}-${attempt}` },
       });
       return reply(res, 200, { sessionId: session.id, url: session.url });
     }
