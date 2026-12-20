@@ -161,6 +161,7 @@ h2 { margin: 0; max-width: 760px; font-size: clamp(38px, 4vw, 58px); line-height
 .beta .section-kicker { color: var(--aqua); }
 .beta h2 { margin-top: 19px; }
 .beta-copy p { margin: 0 0 26px; color: #dce5ff; line-height: 1.7; }
+.pricing-test-notice { margin: 0; padding: 8px 16px; color: #172844; background: #dce8ff; text-align: center; }
 .pricing-options { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .pricing-option { padding: 20px; border: 1px solid #c5d4ff; border-radius: 8px; }
 .pricing-option h3 { margin: 0 0 12px; }

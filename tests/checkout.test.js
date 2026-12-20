@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import checkout from '../api/checkout.js';
+import { FREE_ROW_LIMIT } from '../src/checkout-price.js';
+import { parseCsvText } from '../src/cleaner/parse.js';
 
 const origin = 'https://example.test';
 const fileId = 'a'.repeat(64);
@@ -53,6 +55,23 @@ const annualSession = (status = 'active') => ({
     status, customer: 'cus_example', metadata: { product: 'csv-annual-v1' },
     items: { data: [{ quantity: 1, price: { currency: 'usd', unit_amount: 900, recurring: { interval: 'year', interval_count: 1 } } }] },
   },
+});
+
+test.each([200, 201])('counts %i data rows without counting headers or blank lines', (rowCount) => {
+  const csv = 'Name,Email\n\n' + Array.from({ length: rowCount }, () => 'Demo,demo@example.com\n').join('') + '\n';
+  expect(parseCsvText(csv).rowCount).toBe(rowCount);
+  expect(parseCsvText(csv).rowCount <= FREE_ROW_LIMIT).toBe(rowCount === 200);
+});
+
+test('configured Stripe annual prices must actually recur at US$9 yearly', async () => {
+  vi.stubEnv('STRIPE_ANNUAL_PRICE_ID', 'price_testAnnual');
+  const price = { active: true, livemode: false, currency: 'usd', unit_amount: 900, recurring: { interval_count: 1 } };
+  fetch.mockResolvedValueOnce(Response.json({ ...price, recurring: { ...price.recurring, interval: 'month' } }));
+  fetch.mockResolvedValueOnce(Response.json({ ...price, recurring: { ...price.recurring, interval: 'year' } }));
+  fetch.mockResolvedValueOnce(Response.json({ id: sessionId, url: 'https://checkout.stripe.com/example' }));
+  expect((await send({ ...annualRequest, action: 'create', attempt })).status).toBe(503);
+  expect((await send({ ...annualRequest, action: 'create', attempt })).status).toBe(200);
+  expect(fetch.mock.lastCall[1].body.get('line_items[0][price]')).toBe('price_testAnnual');
 });
 
 test('creates annual Checkout at US$9 a year without sending a CSV reference', async () => {

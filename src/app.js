@@ -390,7 +390,7 @@ async function runPreflight() {
     if (!renderContactPreview()) state.bundle = createExportBundle(state.result, state.parsed.headers);
     renderResults();
     showStage(3);
-    trackCsvPreviewSuccess();
+    if (import.meta.env.VITE_CHECKOUT_MODE !== 'test') trackCsvPreviewSuccess();
   } catch (error) {
     showError(error.message || 'The preflight could not be completed.');
   } finally {
@@ -486,4 +486,8 @@ $$('[data-download]').forEach((button) => button.addEventListener('click', async
 }));
 
 showStage(1);
-setupAnalytics('/app/');
+if (import.meta.env.VITE_CHECKOUT_MODE === 'test') {
+  $('#pricing-test-notice').hidden = false;
+} else {
+  setupAnalytics('/app/');
+}
