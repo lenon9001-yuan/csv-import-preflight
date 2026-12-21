@@ -1,0 +1,9 @@
+First Name,Last Name,Email,Phone,Scan Date,Event Name,Booth Notes
+Avery,Chen, AVERY@EXAMPLE.COM ,+1 (202) 555-0101,2026-12-10,Cedar Expo 2026,Send product sheet
+Morgan,Diaz,morgan@example.com,+1 202-555-0102,2026/12/10,Cedar Expo 2026,Asked about delivery
+Avery,Chen,avery@example.com,+12025550101,2026-12-10,Cedar Expo 2026,Also asked for pricing
+Riley,Shah,,+1 202-555-0104,2026-12-10,Cedar Expo 2026,Email missing from scan
+Jamie,Reed,jamie-at-example.com,+1 202-555-0105,2026-12-10,Cedar Expo 2026,Verify address with rep
+Taylor,Brooks,taylor@example.com,+1 202-555-0106,2026-12-11,Cedar Expo 2026,Interested in demo
+Quinn,Patel,quinn@example.com,,2026-12-11,Cedar Expo 2026,Prefers email
+Casey,Park,casey@example.com,+1 202-555-0108,2026-12-11,Cedar Expo 2026,Requested sample

@@ -16,6 +16,7 @@ export default defineConfig({
         crmImportChecklist: resolve(import.meta.dirname, 'guides/crm-import-checklist/index.html'),
         checkCsvErrors: resolve(import.meta.dirname, 'guides/check-csv-file-for-errors/index.html'),
         hubspotPhoneFormat: resolve(import.meta.dirname, 'guides/hubspot-phone-number-format/index.html'),
+        tradeShowCsvHubSpot: resolve(import.meta.dirname, 'guides/clean-trade-show-csv-for-hubspot/index.html'),
       },
     },
   },

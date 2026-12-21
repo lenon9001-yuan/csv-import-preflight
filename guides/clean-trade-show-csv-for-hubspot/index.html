@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clean a trade show badge-scan CSV before a HubSpot import. Follow a worked example, review duplicate scans, and map email, event name, and booth notes." />
+  <link rel="canonical" href="https://www.csvpreflight.fyi/guides/clean-trade-show-csv-for-hubspot/" />
+  <title>How to Clean a Trade Show CSV Before Importing It into HubSpot</title>
+  <script type="module" src="/src/info.js"></script>
+  <style>
+    .guide-exports td { white-space: normal; }
+    .source-highlight { position: relative; display: block; }
+    .source-highlight::after {
+      content: "";
+      position: absolute;
+      inset: 80% 29% 4% 5%;
+      border: 2px solid #774172;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Primary navigation"><a href="/guides/validate-csv/">CSV validation guide</a><a href="/about/">About</a></nav>
+    <a class="header-cta" href="/app/">Open the CSV validator →</a>
+  </header>
+  <main id="main" class="info-page">
+    <a class="back-link" href="/guides/crm-import-checklist/">← HubSpot CSV import checklist</a>
+    <article>
+      <header class="info-heading">
+        <h1>How to Clean a Trade Show CSV Before Importing It into HubSpot</h1>
+        <p>By <a href="/about/">Lenon</a>, maker of CSV Import Preflight</p>
+      </header>
+      <div class="info-content">
+        <p>You have the badge-scan export and sales is waiting for the list. Start by checking whether each row has a usable email and whether anyone was scanned twice. Before removing a repeat scan, read its booth notes. The second scan might contain the detail your rep needs for the follow-up.</p>
+
+        <section>
+          <h2>What does a badge-scan CSV look like?</h2>
+          <p>A CSV is a plain-text table you can open in Excel or Google Sheets. In this fictional Cedar Expo export, each data row is a scan. The file includes names, email addresses, phone numbers, scan dates, and booth notes. <a href="/samples/trade-show-contacts.csv" download>Download the eight-row practice CSV</a>.</p>
+          <figure class="guide-evidence">
+            <a href="/screenshots/trade-show-csv-hubspot/badge-scan-before-2026-12-21.webp"><img src="/screenshots/trade-show-csv-hubspot/badge-scan-before-2026-12-21.webp" width="1008" height="229" alt="The first five rows of the fictional badge-scan CSV show two scans for Avery Chen, a blank email for Riley Shah, and a malformed email for Jamie Reed." /></a>
+            <figcaption><strong>Before.</strong> The tool’s source preview shows the first five data rows. Avery’s two scans have different notes, and Morgan’s scan date uses slashes. Captured <time datetime="2026-12-21">December 21, 2026</time>.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>What changes when you clean the file?</h2>
+          <p>In CSV Import Preflight, map <strong>Email</strong>, <strong>Phone</strong>, and <strong>Scan Date</strong> to their respective checks. Keep First Name and Email required for this example. Leave Email and Phone checked for exact-match deduplication and run the preview. All phones in the sample that have a value include an international prefix.</p>
+          <figure class="guide-evidence">
+            <a href="/screenshots/trade-show-csv-hubspot/preflight-results-after-2026-12-21.webp"><img src="/screenshots/trade-show-csv-hubspot/preflight-results-after-2026-12-21.webp" width="1062" height="611" alt="The test run reports eight source rows, five ready including four auto-fixed, two rejected, and one duplicate. Row 4 matches row 2 by email." loading="lazy" /></a>
+            <figcaption><strong>After.</strong> Five rows went into the clean result, including four with automatic changes. Two were rejected and one was separated as a duplicate. Captured <time datetime="2026-12-21">December 21, 2026</time>.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Rows 2 and 4.</strong> The tool trimmed and lowercased Avery’s email and flagged the second scan as a duplicate. Before importing, add “Also asked for pricing” to the kept contact’s notes if you need that context. The tool keeps the duplicate row in a separate export for review.</li>
+            <li><strong>Row 3.</strong> Morgan’s phone was normalized to <code>+12025550102</code> and the scan date to <code>2026-12-10</code>.</li>
+            <li><strong>Rows 5 and 6.</strong> Riley’s email was blank and Jamie’s had an invalid format. Check the original lead retrieval export or ask the rep who collected the details before editing either row.</li>
+          </ul>
+          <p>These checks run on the CSV in your browser. For a contact who might already exist under a different email, check the HubSpot record before you upload. Use <code>duplicates.csv</code> and <code>rejected.csv</code> to review exceptions and <code>full-report.csv</code> to trace the changes. Use <code>clean.csv</code> as your starting file for import.</p>
+        </section>
+
+        <section>
+          <h2>Map the cleaned CSV to HubSpot</h2>
+          <p>For a contact import, confirm how HubSpot will identify existing contacts. Use Email for email-based matching, or use HubSpot’s Record ID for known records. If you import both existing and new contacts, review the create-and-update option and check the property mapping before finishing. <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot’s import file requirements</a>.</p>
+          <table class="guide-exports">
+            <caption>Field mapping for the fictional trade show file</caption>
+            <thead><tr><th scope="col">CSV column</th><th scope="col">HubSpot destination</th><th scope="col">What to check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Email</th><td>Email</td><td>Review missing and malformed addresses. Confirm the identifier used for updates.</td></tr>
+              <tr><th scope="row">First Name, Last Name</th><td>First Name, Last Name</td><td>Keep the names in separate columns.</td></tr>
+              <tr><th scope="row">Phone</th><td>Phone Number</td><td>Verify the country code and review numbers that fail validation.</td></tr>
+              <tr><th scope="row">Scan Date, Event Name</th><td>Existing event source properties or custom date and text properties</td><td>Map only to properties your team has chosen for this purpose. Keep these columns in the source file if you do not map them.</td></tr>
+              <tr><th scope="row">Booth Notes</th><td>A designated contact text property, if your team uses one</td><td>Review different notes on repeat scans before mapping. If you need a timeline note, use HubSpot’s note activity import.</td></tr>
+            </tbody>
+          </table>
+          <p>If you also need to record participation on a HubSpot Marketing Event, prepare that import separately. HubSpot specifies the headers <code>Email</code>, <code>Attended</code>, <code>Registered</code>, and <code>Cancelled</code> for the participant file. Use the activity supported by your source records. A badge-scan export alone may only tell you who visited your booth.</p>
+          <figure class="guide-evidence">
+            <a class="source-highlight" href="/screenshots/trade-show-csv-hubspot/hubspot-event-fields-2026-12-21.webp"><img src="/screenshots/trade-show-csv-hubspot/hubspot-event-fields-2026-12-21.webp" width="716" height="201" alt="HubSpot recommends CSV and requires Email, Attended, Registered, and Cancelled headers when preparing a marketing event participant import." loading="lazy" /></a>
+            <figcaption>HubSpot Knowledge Base, updated <time datetime="2026-03-31">March 31, 2026</time>. Captured <time datetime="2026-12-21">December 21, 2026</time>. <a href="https://knowledge.hubspot.com/integrations/import-marketing-event-participants#prepare-the-import-file">Read the official participant import requirements</a>.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Before you upload the full list</h2>
+          <ol>
+            <li>Save the original badge export with the show name and date.</li>
+            <li>Review the rejected and duplicate rows. Move useful booth notes into the row you intend to keep.</li>
+            <li>Run a small HubSpot import that includes an existing contact you can verify. Check which records were created or updated and whether your mapped properties landed correctly.</li>
+          </ol>
+        </section>
+
+        <nav class="guide-related" aria-label="Related guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="/guides/crm-import-checklist/">How to prepare a contact CSV for HubSpot import</a></li>
+            <li><a href="/guides/remove-duplicates-from-csv/">How to remove duplicates from a CSV</a></li>
+            <li><a href="/guides/check-csv-file-for-errors/">How to check a CSV file for errors</a></li>
+          </ul>
+        </nav>
+        <section id="try-the-tool">
+          <h2>Check your trade show CSV</h2>
+          <p>Preview your file in your browser and download the results free for up to 200 data rows.</p>
+          <a class="button button-primary" href="/app/">Check your trade show CSV →</a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="/">CSV Import Preflight</a>
+    <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a></nav>
+    <span>© <span id="year">2026</span> Lenon</span>
+  </footer>
+</body>
+</html>
