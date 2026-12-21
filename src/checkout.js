@@ -1,6 +1,7 @@
 import { ANNUAL_PRICE_CENTS, EXPORT_PRICE_CENTS, FREE_ROW_LIMIT } from './checkout-price.js';
 
 const annualStorageKey = 'csv-checkout-annual';
+const returnStorageKey = 'csv-checkout-return';
 const priceLabel = (cents) => `US$${cents / 100}`;
 const readOrder = (key) => JSON.parse(localStorage.getItem(key) || 'null');
 const saveOrder = (key, order) => localStorage.setItem(key, JSON.stringify(order));
@@ -55,6 +56,13 @@ export function setupCheckout(getFile, getRowCount) {
       ? 'If your original tab is still open, return there for your results. For a single-file purchase, select the same CSV if you reopen the tool.'
       : 'Checkout closed. Your file remains in your original tool tab.';
     notice.classList.remove('hidden');
+    if (outcome === 'complete') {
+      try {
+        localStorage.setItem(returnStorageKey, crypto.randomUUID());
+      } catch {
+        // Focus still rechecks Stripe if browser storage is unavailable.
+      }
+    }
   }
 
   function isFree() {
@@ -264,7 +272,7 @@ export function setupCheckout(getFile, getRowCount) {
   });
   window.addEventListener('focus', () => void refresh());
   window.addEventListener('storage', (event) => {
-    if (event.key === annualStorageKey || event.key?.startsWith('csv-checkout:')) void refresh();
+    if (event.key === annualStorageKey || event.key === returnStorageKey || event.key?.startsWith('csv-checkout:')) void refresh();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) void refresh();
