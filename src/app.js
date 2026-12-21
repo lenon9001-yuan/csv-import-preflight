@@ -17,7 +17,7 @@ const state = {
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-const checkout = setupCheckout(() => state.bundle ? state.file : null);
+const checkout = setupCheckout(() => state.bundle ? state.file : null, () => state.parsed?.rowCount);
 const contactSelectors = Object.fromEntries(['name', 'company', 'country', 'address'].map((kind) => [kind, $(`#contact-${kind}`)]));
 
 const elements = {
@@ -390,7 +390,7 @@ async function runPreflight() {
     if (!renderContactPreview()) state.bundle = createExportBundle(state.result, state.parsed.headers);
     renderResults();
     showStage(3);
-    trackCsvPreviewSuccess();
+    if (import.meta.env.VITE_CHECKOUT_MODE !== 'test') trackCsvPreviewSuccess();
   } catch (error) {
     showError(error.message || 'The preflight could not be completed.');
   } finally {
@@ -477,10 +477,17 @@ $('#apply-contact-edits').addEventListener('click', () => {
 });
 
 $$('.metric').forEach((metric) => metric.addEventListener('click', () => renderResultsTable(metric.dataset.filter)));
-$$('[data-download]').forEach((button) => button.addEventListener('click', () => {
+$$('[data-download]').forEach((button) => button.addEventListener('click', async () => {
   const filename = button.dataset.download;
-  if (checkout.canDownload() && state.bundle?.[filename]) downloadCsv(filename, state.bundle[filename]);
+  const bundle = state.bundle;
+  if (bundle?.[filename] && await checkout.canDownload() && state.bundle === bundle) {
+    downloadCsv(filename, bundle[filename]);
+  }
 }));
 
 showStage(1);
-setupAnalytics('/app/');
+if (import.meta.env.VITE_CHECKOUT_MODE === 'test') {
+  $('#pricing-test-notice').hidden = false;
+} else {
+  setupAnalytics('/app/');
+}

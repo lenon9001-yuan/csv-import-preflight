@@ -35,8 +35,12 @@ Configure these variables on the Vercel deployment, then redeploy:
 | `CHECKOUT_ORIGIN` | Exact deployment origin, without a trailing slash. If unset in test mode, use the Vercel branch URL. |
 | `CHECKOUT_ADDITIONAL_ORIGIN` | Optional second exact origin for live checkout during a domain move. |
 | `STRIPE_SECRET_KEY` | Server-only key from the CSV Import Preflight sandbox |
+| `STRIPE_SINGLE_PRICE_ID` | Optional Stripe catalog price. USD 6, one-time. |
+| `STRIPE_ANNUAL_PRICE_ID` | Optional Stripe catalog price. USD 9, recurring every year. |
 
-Leave `VITE_CHECKOUT_MODE` unset for free downloads. Paid mode charges US$5 per CSV through Stripe-hosted Checkout. The same browser can restore access by selecting the same file. To test, use Stripe's test card with a fictional CSV and confirm that all four downloads become available after payment. Production uses `live`, the matching live key, and an explicit `CHECKOUT_ORIGIN`. Client-side processing keeps CSV content off the server. The download restriction is enforced in the interface and can be bypassed by someone who modifies the client code.
+Up to 200 data rows download without a Stripe request. Larger files can be purchased for US$6 per file or covered by the US$9 annual subscription. Existing US$5 purchases still work for the original file in the same browser. Annual access checks the Stripe subscription, and a private recovery code can restore access in another browser. Enable Stripe's customer portal for the matching mode and configure cancellation at the end of the paid period. The Stripe key needs Checkout Sessions, Payment Intents, Charges and Refunds, Subscriptions, and Customer Portal permissions. Catalog prices also require Prices read access.
+
+Test both purchases using Stripe sandbox mode and fictional CSVs, including 200- and 201-row files, then confirm annual access on a second CSV, recovery, and cancellation through the portal. Production uses `live`, the matching live key and an explicit `CHECKOUT_ORIGIN`. Files stay on the device. Download gating happens in the client interface because the CSV is processed locally.
 
 ## MVP features
 
