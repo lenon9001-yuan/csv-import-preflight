@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.csvpreflight.fyi/</loc></url>
   <url><loc>https://www.csvpreflight.fyi/app/</loc></url>
+  <url><loc>https://www.csvpreflight.fyi/merge-csv-files/</loc></url>
   <url><loc>https://www.csvpreflight.fyi/guides/validate-csv/</loc></url>
   <url><loc>https://www.csvpreflight.fyi/guides/remove-duplicates-from-csv/</loc></url>
   <url><loc>https://www.csvpreflight.fyi/guides/crm-import-checklist/</loc></url>

@@ -1,0 +1,72 @@
+[hidden]{display:none!important}
+body{font-family:'DM Sans',Arial,sans-serif}
+.cleanlink,.merger a{color:var(--blue);font-weight:600}
+.merger{width:min(940px,93%);margin:24px auto 80px}
+.intro,.local,#drop,.panel{text-align:center}
+.intro .eyebrow,.local,.actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.intro .eyebrow{margin-bottom:15px}
+.intro h1{font-size:clamp(38px,5.4vw,68px);line-height:1.06}
+.intro h1 span{color:var(--blue)}
+.merger p{color:#51647f;line-height:1.5;margin:10px 0 20px}
+.intro p{font-size:clamp(16px,2vw,19px);margin:14px 0 30px}
+.merger h2{font-size:clamp(21px,3vw,26px);letter-spacing:-.035em;line-height:1.2}
+#drop,.panel,details{border:1px solid var(--line);border-radius:12px;background:white;padding:24px}
+#drop{outline:1.5px dashed #94afe9;outline-offset:-9px;box-shadow:0 8px 24px #21395f08;padding:32px}
+#drop.drag{background:#e7f2ff;outline-color:var(--blue)}
+#empty svg{margin:2px 0 12px}
+.merger button,#back,summary{border:none;background:none;color:var(--blue);cursor:pointer;font-weight:700;padding:10px 12px;border-radius:6px}
+.merger button:hover,#back:hover{background:#edf3ff}
+.merger .primary,.merger .secondary{padding:14px 24px;min-height:50px}
+.merger .primary{background:var(--blue);color:white}
+.merger .primary:hover{background:var(--blue-dark)}
+.merger .secondary,#add{border:1px solid #aec1e8}
+.merger button:disabled{opacity:.45;cursor:default}
+.merger small{font-size:13px;color:#546783;display:block;line-height:1.5}
+#drop small,.panel small{margin-top:16px}
+.merger .local{color:#166649;font-size:14px;font-weight:600;gap:7px;margin:18px 0 38px;flex-wrap:nowrap}
+.bar,.src,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-align:left}
+.bar{margin-bottom:16px}
+.bar h2,.src strong{margin-right:auto}
+.src{padding:8px 0;border-top:1px solid var(--line)}
+.src strong,.pair label,#message{overflow-wrap:anywhere}
+.src span,#stats{font-size:14px;color:var(--muted)}
+.src button{padding:7px}
+.scroll{overflow:auto;max-height:385px;background:white;border:1px solid var(--line);border-radius:8px}
+.merger table{font:14px 'DM Sans',Arial,sans-serif;text-align:left}
+.merger th,.merger td{padding:12px 16px;white-space:pre;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+.merger th{background:#e7eefc;color:#193775;font-weight:700;position:sticky;top:0}
+#demo td:last-child{background:#ecf9f5;color:#126b51;font-weight:600}
+#demo p,.panel p,details p{font-size:14px}
+#message:not(:empty),#limit:not(:empty){color:#8b3b10;background:#fff3db;border-radius:6px;padding:14px;margin:12px 0}
+#limit:empty{display:none}
+details{margin-bottom:16px;padding:12px 18px}
+summary{font-size:17px}
+.pair{margin:7px 0}
+.pair label{flex:1}
+.pair input{width:48%;border:1px solid #bdcbe3;border-radius:5px;padding:8px}
+#fields{max-height:380px;overflow:auto}
+#fields h3{font-size:15px;overflow-wrap:anywhere;color:#405478}
+#cleaner{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper)}
+body:has(dialog[open]){overflow:hidden}
+#back{height:44px;margin-left:12px}
+#frame,#frame iframe{width:100%;height:calc(100dvh - 44px);border:0;display:block}
+@media(max-width:600px){
+.site-header{gap:6px;font-size:13px;width:94%}
+.brand{gap:6px}
+.merger{margin-top:15px}
+#drop,.panel,details{padding:21px 14px}
+.actions{gap:6px}
+.actions button{width:100%}
+.src strong{width:100%}
+.bar h2{width:100%}
+.merger .local{font-size:12px}
+.merger th,.merger td{font-size:12px;padding:10px 6px}
+}
+#empty h2{margin-inline:auto;text-align:center}
+.src label{font-size:14px}
+.src select{font:inherit;color:inherit;background:white;border:1px solid #bdcbe3;border-radius:5px;padding:6px}
+.src [role=status]:not(:empty),.repeat,#failures:not(:empty){display:block;color:#8b3b10;background:#fff3db;padding:10px;overflow-wrap:anywhere}
+.repeat{flex-basis:100%;font-size:14px}
+#failures:empty{display:none}
+#failures:not(:empty){padding-left:32px;list-style:disc}
+#suggestion{padding:10px 16px;background:#e7eefc}

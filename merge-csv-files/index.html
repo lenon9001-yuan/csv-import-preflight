@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Merge CSV Files Online for Free | CSV Import Preflight</title>
+  <meta name="description" content="Combine multiple CSV files, match different headers and download one CSV for free. All processing stays in your browser.">
+  <link rel="canonical" href="https://www.csvpreflight.fyi/merge-csv-files/">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/merge.css">
+  <script type="module" src="/src/merge-ui.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>CSV Import Preflight</a>
+  <a class="cleanlink" href="/app/">CSV Cleaner ↗</a>
+</header>
+<main class="merger">
+  <div class="intro">
+    <div class="eyebrow"><span class="live-dot"></span>Free CSV merger</div>
+    <h1>Merge CSV files <span>online</span></h1>
+    <p>Combine multiple files into one CSV, even when the columns don’t match.</p>
+  </div>
+  <input type="file" multiple accept=".csv,text/csv" id="pick" hidden>
+  <section id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 148 84" width="148" height="84" aria-hidden="true">
+        <defs><g id="sheet"><rect width="51" height="63" rx="5" fill="white" stroke="currentColor" stroke-width="2"/>
+        <path fill="currentColor" d="M7 9h37v9H7z"/><path d="M7 25h37M7 35h37M7 45h37M7 55h37M21 18v37" stroke="currentColor" opacity=".48"/></g></defs>
+        <use href="#sheet" transform="translate(14 14) rotate(-11)" color="#2457e6"/>
+        <use href="#sheet" transform="translate(84 4) rotate(11)" color="#16825d"/>
+        <circle cx="74" cy="46" r="15" fill="#12223f"/><path d="M67 46h14M74 39v14" stroke="white" stroke-width="2.5"/>
+      </svg>
+      <h2>Drop your CSV files here</h2>
+      <p>Choose two or more files, or add them one at a time.</p>
+      <div class="actions"><button class="primary" id="choose">Choose CSV files</button><button id="example">Try two sample files <span>→</span></button></div>
+    </div>
+    <div id="loaded" hidden>
+      <div class="bar"><h2>Source files</h2><button id="reset">Clear all</button><button id="add">+ Add files</button></div>
+      <div id="files"></div>
+    </div>
+    <small>UTF-8 or Windows-1252 CSV · 20 MB total · Up to 200 output columns</small>
+  </section>
+  <ul id="failures" role="alert"></ul>
+  <div id="message" role="status"></div>
+  <p class="local"><svg width="17" height="18" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 018 0v3M10 13v3"/></svg>100% in your browser. No uploads, no AI, no account.</p>
+  <section id="work" hidden>
+    <p id="suggestion" hidden>Organization and Company are kept separate. If they mean the same thing, use the same output name in Review column matches.</p>
+    <details id="mapping">
+      <summary>Review column matches</summary>
+      <p>Use the same output name to combine columns. Give a column a unique name to keep it separate.</p>
+      <div id="fields"></div><datalist id="names"></datalist>
+      <button id="auto">Restore automatic matches</button>
+    </details>
+    <section class="panel">
+      <div class="bar"><h2>Merged preview</h2><strong id="stats"></strong></div>
+      <div id="grid" class="scroll"></div>
+      <p id="note"></p>
+      <div class="actions"><button class="primary" id="download">Download merged.csv ↓</button><button class="secondary" id="clean">Open in CSV Cleaner →</button></div>
+      <small>Free merged download, including over 200 rows. The cleaner has separate export limits.</small>
+      <p id="limit"></p>
+    </section>
+  </section>
+  <section id="demo">
+    <div class="bar"><h2>How headers match</h2><small>Example · Two event lists</small></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Registration.csv</th><th>Check-in.csv</th><th>merged.csv</th></tr></thead>
+      <tbody><tr><td>First Name</td><td>first_name</td><td>First Name</td></tr>
+      <tr><td>Email</td><td>Email Address</td><td>Email</td></tr>
+      <tr><td>Company</td><td>—</td><td>Company</td></tr>
+      <tr><td>—</td><td>City</td><td>City</td></tr></tbody>
+    </table></div>
+    <p>Missing values stay blank. Empty rows are skipped. Duplicate rows are kept. You can <a href="/guides/remove-duplicates-from-csv/">review duplicates</a> in the cleaner after merging.</p>
+  </section>
+</main>
+<dialog id="cleaner"><button id="back">← Back to merger</button><div id="frame"></div></dialog>
+</body></html>

@@ -5,6 +5,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        merger: resolve(import.meta.dirname, 'merge-csv-files/index.html'),
         landing: resolve(import.meta.dirname, 'index.html'),
         app: resolve(import.meta.dirname, 'app/index.html'),
         about: resolve(import.meta.dirname, 'about/index.html'),
